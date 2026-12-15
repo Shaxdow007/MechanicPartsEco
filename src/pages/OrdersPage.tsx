@@ -20,18 +20,18 @@ export default function OrdersPage() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-4">
+    <div className="page-shell max-w-3xl py-8 sm:py-10">
       <Helmet><title>{`${t('orders.title')} | Auto Hassani Pro`}</title></Helmet>
 
       <div className="mb-4 flex items-center gap-3">
         <button
           onClick={() => navigate(-1)}
           aria-label={t('common.back')}
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-card text-ink"
+          className="icon-button border border-line bg-card"
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
-        <h1 className="font-display text-xl font-bold text-ink">{t('orders.title')}</h1>
+        <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">{t('orders.title')}</h1>
       </div>
 
       {orders.length === 0 ? (
@@ -48,11 +48,11 @@ export default function OrdersPage() {
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <p className="font-display font-bold text-ink tnum">{o.number}</p>
-                  <p className="text-xs text-muted tnum">{formatDateTime(o.createdAt)}</p>
+                  <p className="text-sm text-muted tnum">{formatDateTime(o.createdAt)}</p>
                 </div>
                 <p className="font-display text-base font-bold text-ink tnum">{formatPrice(o.total)}</p>
               </div>
-              <p className="mt-2 text-xs text-muted">
+              <p className="mt-2 text-sm text-muted">
                 {o.lines.length} {t('orders.articles')}
               </p>
               <ul className="mt-2 space-y-1 text-sm">
@@ -70,13 +70,13 @@ export default function OrdersPage() {
                   href={whatsappUrl(o.message)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-wa-500 text-xs font-semibold text-white hover:bg-wa-600"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-wa-500 px-3 text-sm font-semibold text-white hover:bg-wa-600"
                 >
                   <MessageCircle className="h-3.5 w-3.5" /> {t('orders.viewMessage')}
                 </a>
                 <button
                   onClick={() => navigator.clipboard.writeText(o.message).then(() => pushToast(t('common.copied')))}
-                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-line text-xs font-medium text-ink"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line px-3 text-sm font-semibold text-ink hover:bg-surface-subtle"
                 >
                   <Copy className="h-3.5 w-3.5" /> {t('checkout.copyMessage')}
                 </button>

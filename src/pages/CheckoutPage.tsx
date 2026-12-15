@@ -1,11 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { ArrowLeft, Lock, MessageCircle, Copy, Car } from 'lucide-react';
+import { ArrowLeft, Lock, MessageCircle, Copy, Car, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useCart, useGarage } from '@/store';
 import { useProductsByIds, useVehicleBrands, useModels, useVersions, usePartBrands } from '@/hooks/useCatalog';
@@ -67,6 +67,7 @@ export default function CheckoutPage() {
 
   const [confirming, setConfirming] = useState(false);
   const [pendingOrder, setPendingOrder] = useState<Order | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   const lines = items
     .map((item) => {
@@ -95,6 +96,34 @@ export default function CheckoutPage() {
   });
 
   const activeReception = watch('reception');
+
+  useEffect(() => {
+    if (!confirming) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const focusableSelector = 'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    const focusable = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>(focusableSelector) ?? []);
+    focusable[0]?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setConfirming(false);
+      if (event.key === 'Tab' && focusable.length > 0) {
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [confirming]);
 
   const totals = computeCartTotals(
     lines.map(({ p, qty }) => ({ unitPrice: p.price, oldPrice: p.old_price, qty })),
@@ -158,7 +187,7 @@ export default function CheckoutPage() {
 
   if (items.length === 0 && !pendingOrder) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-10 text-center">
+      <div className="page-shell max-w-3xl py-10 text-center">
         <Helmet><title>{`${t('checkout.title')} | Auto Hassani Pro`}</title></Helmet>
         <p className="text-muted">{t('cart.empty')}</p>
         <Button className="mt-4" onClick={() => navigate('/')}>{t('common.continueShopping')}</Button>
@@ -167,19 +196,19 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-4 pb-16">
+    <div className="page-shell max-w-3xl py-8 pb-16 sm:py-10">
       <Helmet><title>{`${t('checkout.title')} | Auto Hassani Pro`}</title></Helmet>
 
       <div className="mb-4 flex items-center gap-3">
         <Link
           to="/panier"
           aria-label={t('common.back')}
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-card text-ink"
+          className="icon-button border border-line bg-card"
         >
           <ArrowLeft className="h-5 w-5" />
         </Link>
-        <h1 className="font-display text-xl font-bold text-ink">{t('checkout.title')}</h1>
-        <span className="ms-auto inline-flex items-center gap-1.5 rounded-full bg-ok-50 px-3 py-1 text-xs font-semibold text-ok-700 dark:bg-ok-500/15 dark:text-ok-500">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">{t('checkout.title')}</h1>
+        <span className="ms-auto inline-flex min-h-9 items-center gap-1.5 rounded-full bg-success-soft px-3 text-sm font-semibold text-success">
           <Lock className="h-3.5 w-3.5" /> {t('cart.secure')}
         </span>
       </div>
@@ -197,7 +226,7 @@ export default function CheckoutPage() {
               <div className="mt-3">
                 <Label htmlFor="phone">{t('checkout.phone')}</Label>
                 <Input id="phone" type="tel" inputMode="tel" dir="ltr" placeholder="0612345678" {...register('phone')} autoComplete="tel" />
-                <p className="mt-1 text-xs text-muted">{t('checkout.phoneHint')}</p>
+                <p className="mt-1 text-sm text-muted">{t('checkout.phoneHint')}</p>
                 <FieldError message={errors.phone && t('checkout.errors.phone')} />
               </div>
 
@@ -223,9 +252,9 @@ export default function CheckoutPage() {
                   <label
                     key={mode}
                     className={cn(
-                      'flex h-11 cursor-pointer items-center justify-center rounded-xl border text-sm font-medium transition-colors',
+                      'flex min-h-12 cursor-pointer items-center justify-center rounded-xl border px-2 text-center text-sm font-semibold transition-colors',
                       activeReception === mode
-                        ? 'border-volt-500 bg-volt-50 text-volt-700 dark:bg-volt-500/15 dark:text-volt-300'
+                        ? 'border-primary bg-primary-soft text-primary'
                         : 'border-line bg-card text-muted'
                     )}
                   >
@@ -242,9 +271,9 @@ export default function CheckoutPage() {
                     <label
                       key={mode}
                       className={cn(
-                        'flex h-11 cursor-pointer items-center justify-center rounded-xl border text-sm font-medium transition-colors',
+                        'flex min-h-12 cursor-pointer items-center justify-center rounded-xl border px-2 text-center text-sm font-semibold transition-colors',
                         watch('payment') === mode
-                          ? 'border-volt-500 bg-volt-50 text-volt-700 dark:bg-volt-500/15 dark:text-volt-300'
+                          ? 'border-primary bg-primary-soft text-primary'
                           : 'border-line bg-card text-muted'
                       )}
                     >
@@ -264,7 +293,7 @@ export default function CheckoutPage() {
             <div className="rounded-2xl border border-line bg-card p-4 shadow-soft">
               <Label htmlFor="vehicle">
                 <span className="inline-flex items-center gap-1.5">
-                  <Car className="h-4 w-4 text-volt-500" /> {t('checkout.vehicle')}
+                  <Car className="h-4 w-4 text-primary" /> {t('checkout.vehicle')}
                 </span>
               </Label>
               <Input
@@ -295,7 +324,7 @@ export default function CheckoutPage() {
                 <span className="text-ink tnum">{formatPrice(totals.subtotal)}</span>
               </p>
               {totals.discount > 0 && (
-                <p className="flex justify-between text-danger-500">
+                <p className="flex justify-between text-primary">
                   <span>{t('cart.discount')}</span>
                   <span className="tnum">-{formatPrice(totals.discount)}</span>
                 </p>
@@ -314,7 +343,7 @@ export default function CheckoutPage() {
                 <span>{t('cart.total')}</span>
                 <span className="tnum">{formatPrice(totals.total)}</span>
               </p>
-              <p className="text-xs text-muted">{t('cart.vatIncluded')}</p>
+              <p className="text-sm text-muted">{t('cart.vatIncluded')}</p>
             </div>
             <Button type="submit" variant="whatsapp" size="lg" className="mt-4 w-full gap-2">
               <MessageCircle className="h-5 w-5" />
@@ -335,18 +364,25 @@ export default function CheckoutPage() {
             onClick={() => setConfirming(false)}
           >
             <motion.div
-              className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-card p-5 shadow-lift sm:rounded-3xl"
+              ref={dialogRef}
+              className="safe-bottom max-h-[85dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-card p-5 shadow-lift sm:rounded-3xl"
               initial={{ y: 60, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 60, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
               role="dialog"
               aria-modal="true"
-              aria-label={t('checkout.confirmTitle')}
+              aria-labelledby="checkout-confirm-title"
+              aria-describedby="checkout-confirm-description"
             >
-              <h2 className="font-display text-lg font-bold text-ink">{t('checkout.confirmTitle')}</h2>
-              <p className="mt-1 text-sm text-muted">{t('checkout.confirmDesc')}</p>
-              <pre className="mt-3 max-h-72 overflow-y-auto whitespace-pre-wrap rounded-xl bg-app p-3 text-xs leading-relaxed text-ink">
+              <div className="flex items-start justify-between gap-4">
+                <h2 id="checkout-confirm-title" className="font-display text-xl font-bold text-ink">{t('checkout.confirmTitle')}</h2>
+                <button type="button" className="icon-button -me-2 -mt-2" onClick={() => setConfirming(false)} aria-label={t('common.close')}>
+                  <X className="h-5 w-5" aria-hidden />
+                </button>
+              </div>
+              <p id="checkout-confirm-description" className="mt-1 text-base text-muted">{t('checkout.confirmDesc')}</p>
+              <pre className="mt-3 max-h-72 overflow-y-auto whitespace-pre-wrap rounded-xl bg-app p-3 text-sm leading-relaxed text-ink">
                 {pendingOrder.message}
               </pre>
               <div className="mt-4 grid grid-cols-2 gap-3">

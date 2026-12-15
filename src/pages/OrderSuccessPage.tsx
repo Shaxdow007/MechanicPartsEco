@@ -23,13 +23,13 @@ export default function OrderSuccessPage() {
   }, [order]);
 
   return (
-    <div className="mx-auto max-w-lg px-4 py-12 text-center">
+    <div className="page-shell max-w-lg py-12 text-center sm:py-16">
       <Helmet><title>{`${t('checkout.successTitle')} | Auto Hassani Pro`}</title></Helmet>
-      <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-ok-50 text-ok-500 dark:bg-ok-500/15">
+      <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-success-soft text-success">
         <CheckCircle2 className="h-9 w-9" />
       </span>
       <h1 className="mt-4 font-display text-2xl font-bold text-ink">{t('checkout.successTitle')}</h1>
-      <p className="mt-2 text-sm text-muted">{t('checkout.successDesc')}</p>
+      <p className="mt-2 text-base text-muted">{t('checkout.successDesc')}</p>
 
       <div className="mt-6 rounded-2xl border border-line bg-card p-5 shadow-soft">
         <p className="text-sm text-muted">{t('checkout.orderNumber')}</p>
@@ -57,7 +57,7 @@ export default function OrderSuccessPage() {
         )}
       </div>
 
-      <div className="mt-6 flex justify-center gap-3">
+      <div className="mt-6 flex flex-wrap justify-center gap-3">
         <Button variant="outline" onClick={() => navigate('/mes-commandes')}>
           <Wrench className="h-4 w-4" /> {t('common.myOrders')}
         </Button>
@@ -66,8 +66,8 @@ export default function OrderSuccessPage() {
         </Button>
       </div>
 
-      <p className="mt-6 text-xs text-muted">
-        <Link to="/contact" className="underline">{t('common.contact')}</Link>
+      <p className="mt-6 text-sm text-muted">
+        <Link to="/contact" className="inline-flex min-h-11 items-center rounded-lg px-2 font-semibold text-primary hover:underline">{t('common.contact')}</Link>
       </p>
     </div>
   );

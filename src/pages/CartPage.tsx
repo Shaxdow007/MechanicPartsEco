@@ -85,19 +85,19 @@ export default function CartPage() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-4 pb-28">
+    <div className="page-shell max-w-3xl py-8 pb-32 sm:py-10">
       <Helmet><title>{`${t('cart.title')} | Auto Hassani Pro`}</title></Helmet>
 
       <div className="mb-4 flex items-center gap-3">
         <button
           onClick={() => navigate(-1)}
           aria-label={t('common.back')}
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-card text-ink active:scale-[0.97]"
+          className="icon-button border border-line bg-card"
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
-        <h1 className="font-display text-xl font-bold text-ink">{t('cart.title')}</h1>
-        <span className="ms-auto inline-flex items-center gap-1.5 rounded-full bg-ok-50 px-3 py-1 text-xs font-semibold text-ok-700 dark:bg-ok-500/15 dark:text-ok-500">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">{t('cart.title')}</h1>
+        <span className="ms-auto inline-flex min-h-9 items-center gap-1.5 rounded-full bg-success-soft px-3 text-sm font-semibold text-success">
           <Lock className="h-3.5 w-3.5" /> {t('cart.secure')}
         </span>
       </div>
@@ -143,7 +143,7 @@ export default function CartPage() {
                 <button
                   onClick={() => remove(item.id)}
                   aria-label={t('cart.remove')}
-                  className="absolute end-2 top-2 rounded-lg p-1.5 text-muted hover:bg-danger-50 hover:text-danger-500 dark:hover:bg-danger-500/15"
+                  className="icon-button absolute end-1 top-1 text-muted hover:bg-danger-soft hover:text-danger"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -152,14 +152,14 @@ export default function CartPage() {
                   <PartImage src={p.images[0]} alt={p.name} className="h-20 w-20" />
                 </Link>
 
-                <div className="min-w-0 flex-1 pe-6">
+                <div className="min-w-0 flex-1 pe-8">
                   <Link to={`/produit/${p.slug}`}>
-                    <h3 className="truncate text-sm font-semibold text-ink">{p.name}</h3>
+                    <h3 className="line-clamp-2 text-base font-semibold text-ink">{p.name}</h3>
                   </Link>
-                  <p className="text-xs text-muted tnum">{t('common.reference')} : {p.ref}</p>
+                  <p className="text-sm text-muted tnum">{t('common.reference')} : {p.ref}</p>
 
                   {priceChangedIds.has(item.id) && (
-                    <p className="mt-1 flex items-start gap-1 text-xs font-medium text-warn-600">
+                    <p className="mt-1 flex items-start gap-1.5 text-sm font-medium text-warning">
                       <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                       {t('cart.priceChanged')}
                     </p>
@@ -169,7 +169,7 @@ export default function CartPage() {
                     <div className="flex items-center gap-1 rounded-xl border border-line">
                       <button
                         onClick={() => setQty(item.id, item.qty - 1)}
-                        className="flex h-9 w-9 items-center justify-center text-ink disabled:opacity-30"
+                        className="flex h-11 w-11 items-center justify-center rounded-s-xl text-ink hover:bg-surface-subtle disabled:opacity-30"
                         disabled={item.qty <= 1}
                         aria-label="Minus"
                       >
@@ -178,7 +178,7 @@ export default function CartPage() {
                       <span className="w-8 text-center text-sm font-semibold text-ink tnum">{item.qty}</span>
                       <button
                         onClick={() => setQty(item.id, Math.min(item.qty + 1, p.stock))}
-                        className="flex h-9 w-9 items-center justify-center text-ink disabled:opacity-30"
+                        className="flex h-11 w-11 items-center justify-center rounded-e-xl text-ink hover:bg-surface-subtle disabled:opacity-30"
                         disabled={item.qty >= p.stock}
                         aria-label="Plus"
                       >
@@ -193,7 +193,7 @@ export default function CartPage() {
                     </div>
                   </div>
                   {disc > 0 && (
-                    <p className="mt-1 text-xs font-semibold text-danger-500 tnum">
+                    <p className="mt-1 text-sm font-semibold text-primary tnum">
                       -{disc}% vs {formatPrice(p.old_price!)}
                     </p>
                   )}
@@ -206,7 +206,7 @@ export default function CartPage() {
 
       {/* Sticky bottom bar (mobile) */}
       {lines.length > 0 && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-header/95 p-4 backdrop-blur-md md:hidden">
+        <div className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line bg-header/95 px-4 pt-3 backdrop-blur-md md:hidden">
           <div className="flex items-center gap-3">
             <div>
               <p className="text-xs text-muted">{t('cart.total')}</p>

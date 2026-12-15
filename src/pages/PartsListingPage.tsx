@@ -42,15 +42,15 @@ function VehicleRecap({
 }) {
   const { t } = useTranslation();
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-line bg-card p-3 shadow-soft">
+    <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-card p-4 shadow-soft">
       <BrandLogo name={brand?.name ?? ''} src={brand?.logo} size="md" />
       <div className="min-w-0 flex-1">
-        <p className="text-xs text-muted">{t('catalog.vehicleRecap')}</p>
-        <p className="truncate text-sm font-semibold text-ink">
+        <p className="text-sm text-muted">{t('catalog.vehicleRecap')}</p>
+        <p className="text-base font-semibold text-ink">
           {brand?.name} {model ? modelLabel(model) : ''} {version ? `— ${versionLabel(version)}` : ''}
         </p>
       </div>
-      <Link to="/" className="shrink-0 text-sm font-medium text-volt-600 hover:underline">
+      <Link to="/" className="inline-flex min-h-11 shrink-0 items-center rounded-xl px-2 text-sm font-semibold text-primary hover:bg-primary-soft">
         {t('catalog.changeVehicle')}
       </Link>
     </div>
@@ -118,22 +118,22 @@ export default function PartsListingPage() {
     : `${t('catalog.title')}${brand ? ` — ${brand.name}` : ''}`;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-4">
+    <div className="page-shell max-w-5xl py-8 sm:py-10">
       <Helmet>
         <title>{title}</title>
         <meta name="description" content={`${title} — Auto Hassani Pro`} />
       </Helmet>
 
       {/* Title bar */}
-      <div className="mb-4 flex items-center gap-3">
+      <div className="mb-6 flex items-center gap-3">
         <button
           onClick={() => navigate(-1)}
           aria-label={t('common.back')}
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-card text-ink active:scale-[0.97]"
+          className="icon-button border border-line bg-card"
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
-        <h1 className="font-display text-xl font-bold text-ink">{t('catalog.title')}</h1>
+        <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">{t('catalog.title')}</h1>
       </div>
 
       {!isCategoryRoute && <div className="mb-4"><VehicleRecap brand={brand} model={model} version={version} /></div>}
@@ -145,15 +145,16 @@ export default function PartsListingPage() {
       )}
 
       {/* Brand filter chips */}
-      <section className="mb-4">
-        <h2 className="mb-2 text-sm font-semibold text-ink">{t('catalog.filterByBrand')}</h2>
-        <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
+      <section className="mb-6">
+        <h2 className="mb-3 text-base font-semibold text-ink">{t('catalog.filterByBrand')}</h2>
+        <div className="flex flex-wrap gap-2">
           <button
             onClick={() => setPartBrandId(undefined)}
+            aria-pressed={partBrandId === undefined}
             className={cn(
-              'flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors',
+              'flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors',
               partBrandId === undefined
-                ? 'border-volt-500 bg-volt-50 text-volt-700 dark:bg-volt-500/15 dark:text-volt-300'
+                ? 'border-primary bg-primary-soft text-primary'
                 : 'border-line bg-card text-muted hover:border-navy-300'
             )}
           >
@@ -163,10 +164,11 @@ export default function PartsListingPage() {
             <button
               key={b.id}
               onClick={() => setPartBrandId(partBrandId === b.id ? undefined : b.id)}
+              aria-pressed={partBrandId === b.id}
               className={cn(
-                'flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors',
+                'flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors',
                 partBrandId === b.id
-                  ? 'border-volt-500 bg-volt-50 text-volt-700 dark:bg-volt-500/15 dark:text-volt-300'
+                  ? 'border-primary bg-primary-soft text-primary'
                   : 'border-line bg-card text-muted hover:border-navy-300'
               )}
             >
@@ -187,7 +189,7 @@ export default function PartsListingPage() {
             id="sort"
             value={sort}
             onChange={(e) => setSort(e.target.value as SortKey)}
-            className="h-9 w-40 text-xs sm:w-44"
+            className="w-48"
           >
             <option value="relevance">{t('common.inStock')} / Pertinence</option>
             <option value="price-asc">{t('catalog.sortPriceAsc')}</option>
@@ -235,7 +237,7 @@ export default function PartsListingPage() {
               <button
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-card text-ink disabled:opacity-40"
+                className="icon-button border border-line bg-card disabled:opacity-40"
                 aria-label="Previous"
               >
                 <ChevronLeft className="h-4 w-4" />
@@ -246,7 +248,7 @@ export default function PartsListingPage() {
               <button
                 disabled={page >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-card text-ink disabled:opacity-40"
+                className="icon-button border border-line bg-card disabled:opacity-40"
                 aria-label="Next"
               >
                 <ChevronLeft className="h-4 w-4 rotate-180" />

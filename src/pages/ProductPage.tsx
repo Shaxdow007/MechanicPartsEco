@@ -22,9 +22,16 @@ function Gallery({ product }: { product: Product }) {
   return (
     <div>
       <div
-        className="relative flex h-64 items-center justify-center overflow-hidden rounded-2xl border border-line bg-card sm:h-80"
+        className="relative flex aspect-[4/3] max-h-96 items-center justify-center overflow-hidden rounded-2xl border border-line bg-card"
         onClick={() => setZoom((z) => !z)}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            setZoom((z) => !z);
+          }
+        }}
         role="button"
+        tabIndex={0}
         aria-label="Zoom"
       >
         <PartImage
@@ -36,14 +43,14 @@ function Gallery({ product }: { product: Product }) {
           <>
             <button
               onClick={(e) => { e.stopPropagation(); setIndex((i) => (i - 1 + images.length) % images.length); }}
-              className="absolute left-2 flex h-9 w-9 items-center justify-center rounded-full bg-card/90 text-ink shadow-soft"
+              className="icon-button absolute left-2 bg-card/95 shadow-soft"
               aria-label="Previous image"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
             <button
               onClick={(e) => { e.stopPropagation(); setIndex((i) => (i + 1) % images.length); }}
-              className="absolute right-2 flex h-9 w-9 items-center justify-center rounded-full bg-card/90 text-ink shadow-soft"
+              className="icon-button absolute right-2 bg-card/95 shadow-soft"
               aria-label="Next image"
             >
               <ChevronRight className="h-4 w-4" />
@@ -54,11 +61,11 @@ function Gallery({ product }: { product: Product }) {
       {many && (
         <div className="mt-2 flex gap-2">
           {images.map((img, i) => (
-            <button key={i} onClick={() => setIndex(i)} aria-label={`Image ${i + 1}`}>
+            <button key={i} onClick={() => setIndex(i)} aria-label={`Image ${i + 1}`} aria-current={i === index ? 'true' : undefined} className="rounded-xl p-1">
               <PartImage
                 src={img}
                 alt=""
-                className={`h-14 w-14 ${i === index ? 'ring-2 ring-volt-500' : 'opacity-60'}`}
+                className={`h-14 w-14 ${i === index ? 'ring-2 ring-primary' : 'opacity-60'}`}
               />
             </button>
           ))}
@@ -104,7 +111,7 @@ export default function ProductPage() {
 
   if (isLoading) {
     return (
-      <div className="mx-auto max-w-5xl space-y-4 px-4 py-4">
+      <div className="page-shell max-w-5xl space-y-4 py-8">
         <Skeleton className="h-8 w-48" />
         <div className="grid gap-6 md:grid-cols-2">
           <Skeleton className="h-80 rounded-2xl" />
@@ -121,12 +128,12 @@ export default function ProductPage() {
 
   if (!product) {
     return (
-      <div className="mx-auto max-w-5xl px-4 py-8">
+      <div className="page-shell max-w-5xl py-8">
         <EmptyState
           icon={<PackageX className="h-10 w-10" />}
           title={t('common.noResults')}
           action={
-            <Link to="/" className="font-medium text-volt-600 hover:underline">
+            <Link to="/" className="font-semibold text-primary hover:underline">
               {t('notFound.goHome')}
             </Link>
           }
@@ -156,7 +163,7 @@ export default function ProductPage() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-4">
+    <div className="page-shell max-w-5xl py-8 sm:py-10">
       <Helmet>
         <title>{`${brand?.name} - ${product.name} ${product.ref} | Auto Hassani Pro`}</title>
         <meta name="description" content={`${product.name} ${brand?.name} Réf ${product.ref}. ${formatPrice(product.price)} — ${inStock ? t('common.inStock') : t('common.outOfStock')}.`} />
@@ -164,21 +171,21 @@ export default function ProductPage() {
       </Helmet>
 
       {/* Breadcrumbs */}
-      <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1 text-xs text-muted">
-        <button onClick={() => navigate(-1)} aria-label={t('common.back')} className="me-2 flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-card">
+      <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-muted">
+        <button onClick={() => navigate(-1)} aria-label={t('common.back')} className="icon-button me-2 border border-line bg-card">
           <ArrowLeft className="h-4 w-4" />
         </button>
-        <Link to="/" className="hover:text-volt-600">{t('common.home')}</Link>
+        <Link to="/" className="rounded px-1 py-2 hover:text-primary">{t('common.home')}</Link>
         {parentCategory && (
           <>
             <span aria-hidden>/</span>
-            <Link to={`/pieces-auto/c/${parentCategory.slug}`} className="hover:text-volt-600">{parentCategory.name}</Link>
+            <Link to={`/pieces-auto/c/${parentCategory.slug}`} className="rounded px-1 py-2 hover:text-primary">{parentCategory.name}</Link>
           </>
         )}
         {category && (
           <>
             <span aria-hidden>/</span>
-            <Link to={`/pieces-auto/c/${category.slug}`} className="hover:text-volt-600">{category.name}</Link>
+            <Link to={`/pieces-auto/c/${category.slug}`} className="rounded px-1 py-2 hover:text-primary">{category.name}</Link>
           </>
         )}
         <span aria-hidden>/</span>
@@ -193,18 +200,18 @@ export default function ProductPage() {
             <BrandLogo name={brand?.name ?? ''} src={brand?.logo} size="md" />
             <div>
               <p className="text-sm font-semibold text-ink">{brand?.name}</p>
-              <p className="text-xs text-muted tnum">{t('common.reference')} : {product.ref}</p>
+              <p className="text-sm text-muted tnum">{t('common.reference')} : {product.ref}</p>
             </div>
           </div>
 
-          <h1 className="mt-3 font-display text-2xl font-bold text-ink">{product.name}</h1>
+          <h1 className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">{product.name}</h1>
           <div className="mt-2">
             <RatingStars avg={product.rating_avg} count={product.rating_count} size={16} />
-            <span className="ms-2 text-xs text-muted">{t('common.reviews')}</span>
+            <span className="ms-2 text-sm text-muted">{t('common.reviews')}</span>
           </div>
 
           {product.oem_refs.length > 0 && (
-            <p className="mt-2 text-xs text-muted tnum">
+            <p className="mt-2 text-sm text-muted tnum">
               {t('common.oemRefs')} : {product.oem_refs.join(', ')}
             </p>
           )}
@@ -216,12 +223,13 @@ export default function ProductPage() {
                 <span className="text-sm text-muted line-through tnum">{formatPrice(product.old_price)}</span>
               )}
               {discount > 0 && inStock && (
-                <span className="rounded-full bg-danger-500 px-2 py-0.5 text-xs font-bold text-white tnum">-{discount}%</span>
+                <span className="rounded-full bg-primary px-2 py-1 text-xs font-bold text-on-primary tnum">-{discount}%</span>
               )}
             </div>
             <p className="mt-1 font-display text-3xl font-bold text-ink tnum">{formatPrice(product.price)}</p>
             <p className="text-xs text-muted">{t('common.vatIncluded')}</p>
-            <p className={`mt-2 text-sm font-semibold ${inStock ? 'text-ok-600 dark:text-ok-500' : 'text-danger-500'}`}>
+            <p className={`mt-2 flex items-center gap-2 text-sm font-semibold ${inStock ? 'text-success' : 'text-danger'}`}>
+              {inStock ? <Check className="h-4 w-4" aria-hidden /> : <PackageX className="h-4 w-4" aria-hidden />}
               {inStock
                 ? product.stock <= 3
                   ? t('common.onlyXLeft', { count: product.stock })
@@ -236,7 +244,7 @@ export default function ProductPage() {
                   id="pdp-qty"
                   value={qty}
                   onChange={(e) => setQty(Number(e.target.value))}
-                  className="h-12 rounded-xl border border-line bg-card px-3 text-sm text-ink tnum"
+                  className="select-control h-12 min-w-16 rounded-xl border border-line bg-card px-3 text-base text-ink tnum"
                 >
                   {Array.from({ length: Math.min(product.stock, 10) }, (_, i) => i + 1).map((n) => (
                     <option key={n} value={n}>{n}</option>
@@ -253,13 +261,13 @@ export default function ProductPage() {
 
           {/* Compatible vehicles */}
           <section className="mt-6">
-            <h2 className="mb-2 font-display text-sm font-bold text-ink">
+            <h2 className="mb-3 font-display text-lg font-bold text-ink">
               {t('product.compatibleVehicles')} ({compatible.length})
             </h2>
             <ul className="grid gap-1 text-sm text-muted sm:grid-cols-2">
               {compatible.slice(0, 8).map((v) => (
                 <li key={v.id} className="flex items-start gap-1.5">
-                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ok-500" aria-hidden />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden />
                   <span>{versionLabel(v)}</span>
                 </li>
               ))}
@@ -272,7 +280,7 @@ export default function ProductPage() {
       {Object.keys(product.specs).length > 0 && (
         <section className="mt-8">
           <h2 className="mb-3 font-display text-lg font-bold text-ink">{t('product.specs')}</h2>
-          <div className="overflow-hidden rounded-2xl border border-line bg-card">
+          <div className="overflow-x-auto rounded-2xl border border-line bg-card">
             <table className="w-full text-sm">
               <tbody>
                 {Object.entries(product.specs).map(([key, value], i) => (
