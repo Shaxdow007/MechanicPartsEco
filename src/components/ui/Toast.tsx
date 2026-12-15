@@ -45,14 +45,14 @@ export function ToastViewport() {
             initial={{ opacity: 0, y: -16, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.96 }}
-            transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-            className="pointer-events-auto flex items-center gap-2 rounded-xl bg-navy-900 px-4 py-2.5 text-sm font-medium text-white shadow-lift dark:bg-navy-700"
-            role="status"
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            className="pointer-events-auto flex min-h-12 items-center gap-2 rounded-xl bg-navy-900 px-4 py-2.5 text-sm font-medium text-white shadow-lift dark:bg-navy-700"
+            role={t.kind === 'error' ? 'alert' : 'status'}
           >
             {t.kind === 'success' ? (
-              <CheckCircle2 size={16} className="text-ok-500" />
+              <CheckCircle2 size={16} className="text-green-400" />
             ) : (
-              <AlertCircle size={16} className="text-danger-500" />
+              <AlertCircle size={16} className="text-pink-400" />
             )}
             {t.message}
           </motion.div>

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
-import { ShoppingCart, Check, PackageX, ImageOff } from 'lucide-react';
+import { ShoppingCart, Check, PackageX, ImageOff, CircleCheck } from 'lucide-react';
 import type { Product } from '@/types';
 import { usePartBrands } from '@/hooks/useCatalog';
 import { useCart } from '@/store';
@@ -56,8 +56,8 @@ export function AddToCartButton({
         disabled
         aria-disabled
         className={cn(
-          'inline-flex items-center justify-center gap-2 rounded-xl bg-neutral-200 px-4 text-sm font-semibold text-neutral-500 dark:bg-white/10 dark:text-white/40',
-          size === 'lg' ? 'h-13' : size === 'sm' ? 'h-9' : 'h-11',
+          'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-navy-100 px-4 text-sm font-semibold text-muted dark:bg-white/10',
+          size === 'lg' ? 'h-13' : 'h-11',
           className
         )}
       >
@@ -69,7 +69,7 @@ export function AddToCartButton({
 
   return (
     <motion.button
-      whileTap={{ scale: 0.96 }}
+      whileTap={{ scale: 0.98 }}
       onClick={() => {
         const clamped = Math.min(qty, product.stock);
         add(product.id, clamped);
@@ -79,8 +79,8 @@ export function AddToCartButton({
         setTimeout(() => setAdded(false), 1200);
       }}
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-xl bg-signal-400 font-semibold text-navy-900 shadow-sm transition-colors hover:bg-signal-500 active:bg-signal-600',
-        size === 'lg' ? 'h-13 px-6' : size === 'sm' ? 'h-9 px-3 text-sm' : 'h-11 px-4 text-sm',
+        'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary font-semibold text-on-primary shadow-sm transition-colors duration-200 hover:bg-primary-hover active:bg-primary-active disabled:cursor-not-allowed disabled:opacity-60',
+        size === 'lg' ? 'h-13 px-6' : size === 'sm' ? 'h-11 px-3 text-sm' : 'h-11 px-4 text-sm',
         className
       )}
     >
@@ -101,7 +101,7 @@ export function QtyAddToCart({ product }: { product: Product }) {
         id={`qty-${product.id}`}
         value={qty}
         onChange={(e) => setQty(Number(e.target.value))}
-        className="h-11 rounded-xl border border-line bg-card px-2 text-sm text-ink focus:border-volt-500 focus:outline-2 focus:outline-volt-500/30 tnum"
+        className="select-control h-11 min-w-14 rounded-xl border border-line bg-card px-3 text-base text-ink tnum"
       >
         {Array.from({ length: maxQty }, (_, i) => i + 1).map((n) => (
           <option key={n} value={n}>{n}</option>
@@ -122,14 +122,14 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article
       className={cn(
-        'group flex gap-3 rounded-2xl border border-line bg-card p-3 shadow-soft transition-shadow hover:shadow-lift sm:gap-4 sm:p-4',
+        'interactive-surface group flex gap-3 rounded-2xl border border-line bg-card p-3 shadow-soft sm:gap-4 sm:p-4',
         !inStock && 'opacity-90'
       )}
     >
       <Link to={`/produit/${product.slug}`} className="relative shrink-0" tabIndex={-1} aria-hidden>
         <PartImage src={product.images[0]} alt={product.name} className="h-24 w-24 sm:h-28 sm:w-28" />
         {discount > 0 && inStock && (
-          <span className="absolute -start-1 -top-1 rounded-full bg-danger-500 px-2 py-0.5 text-[11px] font-bold text-white tnum">
+          <span className="absolute -start-1 -top-1 rounded-full bg-primary px-2 py-1 text-xs font-bold text-on-primary tnum">
             -{discount}%
           </span>
         )}
@@ -139,11 +139,11 @@ export function ProductCard({ product }: { product: Product }) {
         <div className="flex items-start gap-2">
           <div className="min-w-0 flex-1">
             <Link to={`/produit/${product.slug}`} className="block">
-              <h3 className="truncate font-display text-sm font-semibold text-ink group-hover:text-volt-600 sm:text-base">
+              <h3 className="line-clamp-2 font-display text-base font-semibold leading-snug text-ink transition-colors group-hover:text-primary">
                 {product.name}
               </h3>
             </Link>
-            <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted">
+            <p className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-muted">
               <BrandLogo name={brand?.name ?? ''} src={brand?.logo} size="sm" className="h-5 w-5" />
               <span className="font-medium">{brand?.name}</span>
               <span aria-hidden>·</span>
@@ -161,8 +161,9 @@ export function ProductCard({ product }: { product: Product }) {
               )}
               <span className="font-display text-lg font-bold text-ink tnum">{formatPrice(product.price)}</span>
             </div>
-            <p className="text-[11px] text-muted">{t('common.vatIncluded')}</p>
-            <p className={cn('mt-1 text-xs font-semibold', inStock ? 'text-ok-600 dark:text-ok-500' : 'text-danger-500')}>
+            <p className="text-xs text-muted">{t('common.vatIncluded')}</p>
+            <p className={cn('mt-1 flex items-center gap-1.5 text-sm font-semibold', inStock ? 'text-success' : 'text-danger')}>
+              {inStock ? <CircleCheck className="h-4 w-4" aria-hidden /> : <PackageX className="h-4 w-4" aria-hidden />}
               {inStock
                 ? product.stock <= 3
                   ? t('common.onlyXLeft', { count: product.stock })
@@ -171,10 +172,10 @@ export function ProductCard({ product }: { product: Product }) {
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Link
               to={`/produit/${product.slug}`}
-              className="inline-flex h-11 items-center rounded-xl border border-line px-3 text-sm font-medium text-ink transition-colors hover:border-navy-300 active:scale-[0.97]"
+              className="inline-flex h-11 items-center rounded-xl border border-line bg-card px-3 text-sm font-semibold text-ink transition-colors hover:border-navy-400 hover:bg-surface-subtle active:scale-[0.98]"
             >
               {t('common.details')}
             </Link>

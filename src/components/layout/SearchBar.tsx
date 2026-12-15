@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Search, X, Loader2 } from 'lucide-react';
 import { useProducts, usePartBrands } from '@/hooks/useCatalog';
@@ -55,7 +55,11 @@ export function SearchBar({ autoFocus = false, onNavigate }: { autoFocus?: boole
           }}
           placeholder={t('common.searchPlaceholder')}
           aria-label={t('common.search')}
-          className="h-11 w-full rounded-xl border border-line bg-card pl-10 pr-10 text-sm text-ink shadow-soft placeholder:text-muted focus:border-volt-500 focus:outline-2 focus:outline-volt-500/30"
+          role="combobox"
+          aria-expanded={open && q.trim().length >= 2}
+          aria-controls="product-search-results"
+          aria-autocomplete="list"
+          className="h-12 w-full rounded-xl border border-line bg-card pl-10 pr-12 text-base text-ink shadow-soft placeholder:text-muted"
         />
         {isFetching && (
           <Loader2 className="absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-muted" aria-hidden />
@@ -63,23 +67,24 @@ export function SearchBar({ autoFocus = false, onNavigate }: { autoFocus?: boole
       </div>
 
       {open && q.trim().length >= 2 && (
-        <div className="absolute inset-x-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-line bg-card shadow-lift">
+        <div id="product-search-results" className="absolute inset-x-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-line bg-card shadow-lift">
           {suggestions.length === 0 && !isFetching ? (
             <p className="px-4 py-4 text-sm text-muted">{t('common.noResults')}</p>
           ) : (
-            <ul className="max-h-80 overflow-y-auto">
+            <ul className="max-h-80 overflow-y-auto" role="listbox">
               {suggestions.map((p) => (
                 <li key={p.id}>
                   <button
                     onClick={() => go(p.slug)}
+                    role="option"
                     className={cn(
-                      'flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors hover:bg-navy-50 dark:hover:bg-white/5'
+                      'flex min-h-14 w-full items-center gap-3 px-3 py-2.5 text-left transition-colors hover:bg-navy-50 dark:hover:bg-white/5'
                     )}
                   >
                     <BrandLogo name={brandById.get(p.part_brand_id)?.name ?? ''} size="sm" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-medium text-ink">{p.name}</span>
-                      <span className="block text-xs text-muted tnum">
+                      <span className="block text-sm text-muted tnum">
                         {brandById.get(p.part_brand_id)?.name} · {t('common.reference')} : {p.ref}
                       </span>
                     </span>
@@ -98,8 +103,7 @@ export function SearchBar({ autoFocus = false, onNavigate }: { autoFocus?: boole
             setOpen(false);
           }}
           aria-label="Clear"
-          className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-muted hover:bg-navy-50 dark:hover:bg-white/10"
-          tabIndex={-1}
+          className="icon-button absolute right-0.5 top-1/2 -translate-y-1/2 text-muted hover:bg-navy-50 dark:hover:bg-white/10"
         >
           <X className="h-4 w-4" />
         </button>

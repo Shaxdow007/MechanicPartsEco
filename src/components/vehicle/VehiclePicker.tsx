@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion } from 'motion/react';
@@ -38,62 +38,78 @@ function BottomSheet({
     [options, q]
   );
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open, onClose]);
+
   return (
     <AnimatePresence>
       {open && (
         <>
           <motion.div
-            className="fixed inset-0 z-[80] bg-navy-900/50 backdrop-blur-sm"
+            className="fixed inset-0 z-[80] bg-navy-950/60 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
           />
           <motion.div
-            className="fixed inset-x-0 bottom-0 z-[90] mx-auto max-h-[75vh] w-full max-w-lg rounded-t-3xl bg-card shadow-lift"
+            className="safe-bottom fixed inset-x-0 bottom-0 z-[90] mx-auto max-h-[min(78dvh,44rem)] w-full max-w-lg rounded-t-3xl border border-line bg-card shadow-lift"
             initial={{ y: '100%' }}
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
-            transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             role="dialog"
             aria-modal="true"
             aria-label={title}
           >
             <div className="flex items-center justify-between border-b border-line px-4 py-3">
-              <h3 className="font-display font-semibold text-ink">{title}</h3>
+              <h3 className="font-display text-lg font-semibold text-ink">{title}</h3>
               <button
                 onClick={onClose}
-                className="rounded-lg p-2 text-muted hover:bg-navy-50 dark:hover:bg-white/10"
-                aria-label="Fermer"
+                className="icon-button"
+                aria-label={t('common.close')}
               >
                 <ChevronDown className="h-5 w-5" />
               </button>
             </div>
             <div className="p-4 pb-2">
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+                <Search className="pointer-events-none absolute start-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" aria-hidden />
                 <input
                   autoFocus
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
                   placeholder={title}
-                  className="h-11 w-full rounded-xl border border-line bg-app pl-9 text-sm text-ink focus:border-volt-500 focus:outline-2 focus:outline-volt-500/30"
+                  className="min-h-12 w-full rounded-xl border border-line bg-app ps-10 pe-4 text-base text-ink placeholder:text-muted focus:border-primary focus:outline-none focus:ring-3 focus:ring-ring/25"
                 />
               </div>
             </div>
-            <ul className="max-h-[50vh] overflow-y-auto px-2 pb-6">
+            <ul className="max-h-[50dvh] overflow-y-auto px-2 pb-6" role="listbox">
               {loading && <li className="px-4 py-3 text-sm text-muted">…</li>}
               {filtered.map((o) => (
                 <li key={o.value}>
                   <button
                     onClick={() => onSelect(o.value)}
-                    className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-start transition-colors hover:bg-navy-50 dark:hover:bg-white/5"
+                    className="flex min-h-12 w-full items-center justify-between rounded-xl px-3 py-3 text-start transition-colors hover:bg-surface-muted"
+                    role="option"
+                    aria-selected="false"
                   >
                     <span>
-                      <span className="block text-sm font-medium text-ink">{o.label}</span>
-                      {o.hint && <span className="block text-xs text-muted">{o.hint}</span>}
+                      <span className="block text-base font-medium text-ink">{o.label}</span>
+                      {o.hint && <span className="block text-sm text-muted">{o.hint}</span>}
                     </span>
-                    <Check className="h-4 w-4 text-volt-500 opacity-0" />
+                    <Check className="h-4 w-4 text-primary opacity-0" aria-hidden />
                   </button>
                 </li>
               ))}
@@ -123,12 +139,12 @@ function PickerButton({
 }) {
   return (
     <div>
-      <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-muted">{label}</span>
+      <span className="mb-2 block text-sm font-semibold text-ink">{label}</span>
       <button
         onClick={onClick}
         disabled={disabled}
         className={cn(
-          'flex h-12 w-full items-center justify-between rounded-xl border border-line bg-card px-4 text-start text-sm transition-colors focus:border-volt-500 focus:outline-2 focus:outline-volt-500/30 disabled:opacity-50',
+          'flex min-h-12 w-full items-center justify-between rounded-xl border border-line bg-card px-4 text-start text-base transition-colors hover:border-navy-400 focus:border-primary focus:outline-none focus:ring-3 focus:ring-ring/25 disabled:cursor-not-allowed disabled:bg-surface-muted disabled:opacity-60',
           value ? 'font-medium text-ink' : 'text-muted'
         )}
       >
@@ -250,10 +266,10 @@ function VehiclePickerSubmit({
         navigate(`/pieces-auto/${brand.slug}/${modelSlug(model)}/${versionSlug(version)}/toutes-pieces`);
       }}
       className={cn(
-        'flex h-13 w-full items-center justify-center gap-2 rounded-xl font-display text-base font-bold transition-all active:scale-[0.98]',
+        'flex min-h-12 w-full items-center justify-center gap-2 rounded-xl font-display text-base font-bold transition-[color,background-color,box-shadow,transform] duration-200 ease-out active:scale-[0.98]',
         ready
-          ? 'bg-signal-400 text-white shadow-lg shadow-signal-400/30 hover:bg-signal-500'
-          : 'cursor-not-allowed bg-navy-100 text-muted dark:bg-white/10'
+          ? 'bg-primary text-on-primary shadow-sm hover:bg-primary-hover'
+          : 'cursor-not-allowed bg-surface-muted text-muted'
       )}
     >
       <Car className="h-5 w-5" aria-hidden />

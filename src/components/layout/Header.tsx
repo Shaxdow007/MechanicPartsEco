@@ -20,7 +20,7 @@ function LanguageMenu() {
         onClick={() => setOpen((o) => !o)}
         aria-label={t('common.language')}
         aria-expanded={open}
-        className="flex h-10 w-10 items-center justify-center rounded-xl text-muted transition-colors hover:bg-navy-50 dark:hover:bg-white/10"
+        className="icon-button"
       >
         <Globe className="h-5 w-5" />
       </button>
@@ -38,8 +38,8 @@ function LanguageMenu() {
                   setOpen(false);
                 }}
                 className={cn(
-                  'block w-full px-4 py-2 text-start text-sm hover:bg-navy-50 dark:hover:bg-white/5',
-                  i18n.language === l.code ? 'font-semibold text-volt-600' : 'text-ink'
+                  'flex min-h-11 w-full items-center px-4 py-2 text-start text-sm hover:bg-surface-muted',
+                  i18n.language === l.code ? 'font-semibold text-primary' : 'text-ink'
                 )}
               >
                 {l.label}
@@ -61,13 +61,13 @@ export function Header() {
   const count = items.reduce((sum, i) => sum + i.qty, 0);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-header/80 backdrop-blur-md">
-      <div className="mx-auto max-w-7xl px-4">
-        <div className="flex h-14 items-center gap-2">
+    <header className="sticky top-0 z-50 border-b border-line bg-header/95 backdrop-blur-md">
+      <div className="page-shell">
+        <div className="flex min-h-16 items-center gap-2 md:min-h-15">
           <button
             onClick={() => setDrawerOpen(true)}
             aria-label="Menu"
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-ink transition-colors hover:bg-navy-50 dark:hover:bg-white/10"
+            className="icon-button text-ink"
           >
             <Menu className="h-5.5 w-5.5" />
           </button>
@@ -77,7 +77,7 @@ export function Header() {
             className="flex items-center gap-2"
             aria-label={`${site.SHOP_NAME} - ${t('common.home')}`}
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-navy-900 text-white dark:bg-white dark:text-navy-900">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-on-primary shadow-sm">
               <Wrench className="h-5 w-5" />
             </span>
             <span className="hidden font-display text-lg font-bold tracking-tight text-ink sm:block">
@@ -94,7 +94,7 @@ export function Header() {
             <button
               onClick={toggle}
               aria-label={t('common.darkMode')}
-              className="flex h-10 w-10 items-center justify-center rounded-xl text-muted transition-colors hover:bg-navy-50 dark:hover:bg-white/10"
+              className="icon-button"
             >
               {dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </button>
@@ -102,7 +102,7 @@ export function Header() {
               id="cart-anchor"
               onClick={() => navigate('/panier')}
               aria-label={`${t('cart.title')} (${count})`}
-              className="relative flex h-10 w-10 items-center justify-center rounded-xl text-ink transition-colors hover:bg-navy-50 dark:hover:bg-white/10"
+              className="icon-button relative text-ink"
             >
               <ShoppingCart className="h-5.5 w-5.5" />
               {count > 0 && (
@@ -111,7 +111,7 @@ export function Header() {
                   variants={{ pop: { scale: [1, 1.45, 1] } }}
                   animate="pop"
                   transition={{ duration: 0.35 }}
-                  className="absolute -end-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-signal-400 px-1 text-[10px] font-bold text-navy-900 tnum"
+                  className="absolute -end-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-bold leading-none text-on-primary tnum"
                 >
                   {count > 99 ? '99+' : count}
                 </motion.span>

@@ -19,7 +19,7 @@ export function BrandLogo({
 }) {
   const [failed, setFailed] = useState(false);
   const sizes = {
-    sm: 'h-8 w-8 text-[10px]',
+    sm: 'h-8 w-8 text-xs',
     md: 'h-12 w-12 text-xs',
     lg: 'h-16 w-16 text-sm',
   };
@@ -32,7 +32,7 @@ export function BrandLogo({
         loading="lazy"
         onError={() => setFailed(true)}
         className={cn(
-          'rounded-xl object-contain grayscale opacity-70 transition-all duration-200 hover:grayscale-0 hover:opacity-100',
+        'rounded-xl object-contain opacity-80 transition-[filter,opacity] duration-200 group-hover:opacity-100',
           sizes[size],
           className
         )}
@@ -50,7 +50,7 @@ export function BrandLogo({
   return (
     <span
       className={cn(
-        'flex shrink-0 items-center justify-center rounded-xl bg-navy-50 font-display font-bold text-navy-600 grayscale transition-all duration-200 hover:grayscale-0 dark:bg-white/10 dark:text-navy-100',
+        'flex shrink-0 items-center justify-center rounded-xl bg-surface-muted font-display font-bold text-muted transition-colors duration-200 group-hover:bg-primary-soft group-hover:text-primary',
         sizes[size],
         className
       )}
@@ -73,10 +73,10 @@ export function BrandTile({
   return (
     <button
       onClick={onClick}
-      className="group flex flex-col items-center justify-center gap-2 rounded-2xl bg-card border border-line p-3 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lift active:scale-[0.97]"
+      className="interactive-surface group flex min-h-32 flex-col items-center justify-center gap-2 rounded-2xl border border-line bg-card p-3 shadow-soft"
     >
       <BrandLogo name={name} src={src} size="lg" />
-      <span className="text-xs font-medium text-ink">{name}</span>
+      <span className="text-sm font-semibold text-ink">{name}</span>
     </button>
   );
 }
