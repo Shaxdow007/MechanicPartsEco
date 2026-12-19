@@ -1,11 +1,7 @@
 import { useState } from 'react';
 import { cn } from '@/lib/cn';
 
-/**
- * Brand logos are referenced as SVG files under /images. Until real logo
- * assets exist we render a neutral monogram tile that lights up in color
- * on hover, as specified in the design direction.
- */
+/** Renders the supplied brand artwork, with a monogram only as an error fallback. */
 export function BrandLogo({
   name,
   src,
@@ -28,11 +24,13 @@ export function BrandLogo({
     return (
       <img
         src={src}
-        alt={name}
+        alt=""
+        aria-hidden="true"
         loading="lazy"
+        decoding="async"
         onError={() => setFailed(true)}
         className={cn(
-        'rounded-xl object-contain opacity-80 transition-[filter,opacity] duration-200 group-hover:opacity-100',
+          'shrink-0 rounded-xl border border-line bg-white object-contain p-1 shadow-sm transition-[border-color,box-shadow] duration-200 group-hover:border-primary/30',
           sizes[size],
           className
         )}

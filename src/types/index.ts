@@ -19,7 +19,7 @@ export interface VehicleVersion {
   name: string;
   kw: number;
   hp: number;
-  fuel: 'diesel' | 'essence' | 'hybride';
+  fuel: 'diesel' | 'essence' | 'hybride' | 'non renseigné';
   year_from: number;
   year_to: number;
 }
@@ -59,8 +59,14 @@ export interface Product {
   images: string[];
   specs: ProductSpec;
   fits_version_ids: number[];
+  fits_model_ids?: number[];
   rating_avg: number;
   rating_count: number;
+  rating_is_demo?: boolean;
+  price_is_estimate?: boolean;
+  stock_is_assumed?: boolean;
+  vat_status?: 'included' | 'excluded' | 'unknown';
+  related_product_ids?: number[];
   is_featured: boolean;
   is_active: boolean;
 }

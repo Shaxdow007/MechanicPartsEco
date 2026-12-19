@@ -1,0 +1,1052 @@
+{
+  "vehicle_brands": [
+    {
+      "id": 1,
+      "name": "Dacia",
+      "slug": "dacia",
+      "logo": "/images/brands/dacia.svg"
+    },
+    {
+      "id": 3,
+      "name": "Peugeot",
+      "slug": "peugeot",
+      "logo": "/images/brands/peugeot.svg"
+    },
+    {
+      "id": 5,
+      "name": "Volkswagen",
+      "slug": "volkswagen",
+      "logo": "/images/brands/volkswagen.svg"
+    },
+    {
+      "id": 8,
+      "name": "Opel",
+      "slug": "opel",
+      "logo": "/images/brands/opel.svg"
+    },
+    {
+      "id": 12,
+      "name": "Mercedes",
+      "slug": "mercedes",
+      "logo": "/images/brands/mercedes.svg"
+    },
+    {
+      "id": 13,
+      "name": "Audi",
+      "slug": "audi",
+      "logo": "/images/brands/audi.svg"
+    }
+  ],
+  "vehicle_models": [
+    {
+      "id": 93,
+      "brand_id": 12,
+      "name": "CLS W257",
+      "year_from": null,
+      "year_to": null
+    },
+    {
+      "id": 94,
+      "brand_id": 12,
+      "name": "W213",
+      "year_from": 2021,
+      "year_to": null
+    },
+    {
+      "id": 95,
+      "brand_id": 5,
+      "name": "Polo",
+      "year_from": 2009,
+      "year_to": 2014
+    },
+    {
+      "id": 96,
+      "brand_id": 5,
+      "name": "Touareg",
+      "year_from": 2019,
+      "year_to": 2024
+    },
+    {
+      "id": 97,
+      "brand_id": 5,
+      "name": "Tiguan",
+      "year_from": 2016,
+      "year_to": null
+    },
+    {
+      "id": 98,
+      "brand_id": 13,
+      "name": "Q5",
+      "year_from": 2009,
+      "year_to": 2017
+    },
+    {
+      "id": 99,
+      "brand_id": 8,
+      "name": "Corsa",
+      "year_from": 2021,
+      "year_to": null
+    },
+    {
+      "id": 100,
+      "brand_id": 1,
+      "name": "Logan",
+      "year_from": 2022,
+      "year_to": 2022
+    },
+    {
+      "id": 101,
+      "brand_id": 13,
+      "name": "Q5",
+      "year_from": 2018,
+      "year_to": null
+    },
+    {
+      "id": 102,
+      "brand_id": 3,
+      "name": "208",
+      "year_from": 2024,
+      "year_to": null
+    },
+    {
+      "id": 103,
+      "brand_id": 5,
+      "name": "Golf 7",
+      "year_from": null,
+      "year_to": null
+    },
+    {
+      "id": 104,
+      "brand_id": 3,
+      "name": "3008",
+      "year_from": 2017,
+      "year_to": null
+    },
+    {
+      "id": 105,
+      "brand_id": 5,
+      "name": "Golf 7 GTI",
+      "year_from": 2013,
+      "year_to": null
+    },
+    {
+      "id": 106,
+      "brand_id": 1,
+      "name": "Logan",
+      "year_from": 2017,
+      "year_to": null
+    },
+    {
+      "id": 107,
+      "brand_id": 5,
+      "name": "Caddy",
+      "year_from": 2020,
+      "year_to": null
+    },
+    {
+      "id": 108,
+      "brand_id": 8,
+      "name": "Corsa",
+      "year_from": 2019,
+      "year_to": null
+    },
+    {
+      "id": 109,
+      "brand_id": 5,
+      "name": "Caddy",
+      "year_from": 2021,
+      "year_to": 2021
+    }
+  ],
+  "vehicle_versions": [
+    {
+      "id": 1093,
+      "model_id": 93,
+      "name": "Motorisation à confirmer",
+      "kw": null,
+      "hp": null,
+      "fuel": null,
+      "year_from": null,
+      "year_to": null
+    },
+    {
+      "id": 1094,
+      "model_id": 94,
+      "name": "Motorisation à confirmer",
+      "kw": null,
+      "hp": null,
+      "fuel": null,
+      "year_from": 2021,
+      "year_to": null
+    },
+    {
+      "id": 1095,
+      "model_id": 95,
+      "name": "Motorisation à confirmer",
+      "kw": null,
+      "hp": null,
+      "fuel": null,
+      "year_from": 2009,
+      "year_to": 2014
+    },
+    {
+      "id": 1096,
+      "model_id": 96,
+      "name": "Motorisation à confirmer",
+      "kw": null,
+      "hp": null,
+      "fuel": null,
+      "year_from": 2019,
+      "year_to": 2024
+    },
+    {
+      "id": 1097,
+      "model_id": 97,
+      "name": "Motorisation à confirmer",
+      "kw": null,
+      "hp": null,
+      "fuel": null,
+      "year_from": 2016,
+      "year_to": null
+    },
+    {
+      "id": 1098,
+      "model_id": 98,
+      "name": "Motorisation à confirmer",
+      "kw": null,
+      "hp": null,
+      "fuel": null,
+      "year_from": 2009,
+      "year_to": 2017
+    },
+    {
+      "id": 1099,
+      "model_id": 99,
+      "name": "Motorisation à confirmer",
+      "kw": null,
+      "hp": null,
+      "fuel": null,
+      "year_from": 2021,
+      "year_to": null
+    },
+    {
+      "id": 1100,
+      "model_id": 100,
+      "name": "Motorisation à confirmer",
+      "kw": null,
+      "hp": null,
+      "fuel": null,
+      "year_from": 2022,
+      "year_to": 2022
+    },
+    {
+      "id": 1101,
+      "model_id": 101,
+      "name": "Motorisation à confirmer",
+      "kw": null,
+      "hp": null,
+      "fuel": null,
+      "year_from": 2018,
+      "year_to": null
+    },
+    {
+      "id": 1102,
+      "model_id": 102,
+      "name": "Motorisation à confirmer",
+      "kw": null,
+      "hp": null,
+      "fuel": null,
+      "year_from": 2024,
+      "year_to": null
+    },
+    {
+      "id": 1103,
+      "model_id": 103,
+      "name": "Motorisation à confirmer",
+      "kw": null,
+      "hp": null,
+      "fuel": null,
+      "year_from": null,
+      "year_to": null
+    },
+    {
+      "id": 1104,
+      "model_id": 104,
+      "name": "Motorisation à confirmer",
+      "kw": null,
+      "hp": null,
+      "fuel": null,
+      "year_from": 2017,
+      "year_to": null
+    },
+    {
+      "id": 1105,
+      "model_id": 105,
+      "name": "Motorisation à confirmer",
+      "kw": null,
+      "hp": null,
+      "fuel": null,
+      "year_from": 2013,
+      "year_to": null
+    },
+    {
+      "id": 1106,
+      "model_id": 106,
+      "name": "Motorisation à confirmer",
+      "kw": null,
+      "hp": null,
+      "fuel": null,
+      "year_from": 2017,
+      "year_to": null
+    },
+    {
+      "id": 1107,
+      "model_id": 107,
+      "name": "Motorisation à confirmer",
+      "kw": null,
+      "hp": null,
+      "fuel": null,
+      "year_from": 2020,
+      "year_to": null
+    },
+    {
+      "id": 1108,
+      "model_id": 108,
+      "name": "Motorisation à confirmer",
+      "kw": null,
+      "hp": null,
+      "fuel": null,
+      "year_from": 2019,
+      "year_to": null
+    },
+    {
+      "id": 1109,
+      "model_id": 109,
+      "name": "Motorisation à confirmer",
+      "kw": null,
+      "hp": null,
+      "fuel": null,
+      "year_from": 2021,
+      "year_to": 2021
+    }
+  ],
+  "categories": [
+    {
+      "id": 7,
+      "parent_id": null,
+      "name": "Éclairage",
+      "slug": "eclairage",
+      "image": "/images/cat/lights.webp",
+      "is_top": true
+    },
+    {
+      "id": 72,
+      "parent_id": 7,
+      "name": "Phare avant",
+      "slug": "phare-avant",
+      "is_top": false,
+      "image": "/images/products/optiques-avant-chromees-dacia-logan-2022-ahp-0008.webp"
+    },
+    {
+      "id": 9,
+      "parent_id": null,
+      "name": "Carrosserie",
+      "slug": "carrosserie",
+      "image": "/images/products/calandre-gt-noire-mercedes-cls-w257-ahp-0001.webp",
+      "is_top": true
+    },
+    {
+      "id": 91,
+      "parent_id": 9,
+      "name": "Calandres",
+      "slug": "calandres",
+      "is_top": false,
+      "image": "/images/products/calandre-gt-noire-mercedes-cls-w257-ahp-0001.webp"
+    },
+    {
+      "id": 73,
+      "parent_id": 7,
+      "name": "Feux arrière",
+      "slug": "feux-arriere",
+      "is_top": false,
+      "image": "/images/products/feu-arriere-led-audi-q5-2018-ahp-0009.webp"
+    },
+    {
+      "id": 74,
+      "parent_id": 7,
+      "name": "Antibrouillards",
+      "slug": "antibrouillards",
+      "is_top": false,
+      "image": "/images/products/feu-antibrouillard-avant-volkswagen-golf-7-ahp-0013.webp"
+    },
+    {
+      "id": 75,
+      "parent_id": 7,
+      "name": "Clignotants de rétroviseur",
+      "slug": "clignotants-retroviseur",
+      "is_top": false,
+      "image": "/images/products/clignotant-de-retroviseur-audi-q5-2009-2017-ahp-0006.webp"
+    },
+    {
+      "id": 95,
+      "parent_id": 9,
+      "name": "Grilles de pare-chocs",
+      "slug": "grilles-pare-chocs",
+      "is_top": false,
+      "image": "/images/products/grille-centrale-de-pare-chocs-opel-corsa-2021-ahp-0007.webp"
+    },
+    {
+      "id": 96,
+      "parent_id": 9,
+      "name": "Baguettes d’aile",
+      "slug": "baguettes-aile",
+      "is_top": false,
+      "image": "/images/products/baguette-daile-avant-volkswagen-tiguan-2016-ahp-0005.webp"
+    },
+    {
+      "id": 97,
+      "parent_id": 9,
+      "name": "Pare-chocs avant",
+      "slug": "pare-chocs-avant",
+      "is_top": false,
+      "image": "/images/products/pare-chocs-avant-complet-peugeot-3008-2017-ahp-0012.webp"
+    }
+  ],
+  "part_brands": [
+    {
+      "id": 1,
+      "name": "Non renseignée",
+      "slug": "non-renseignee",
+      "logo": null
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "slug": "calandre-gt-noire-mercedes-cls-w257-ahp-0001",
+      "name": "Calandre GT noire Mercedes CLS W257",
+      "part_brand_id": 1,
+      "ref": "AHP-0001",
+      "oem_refs": [],
+      "category_id": 91,
+      "price": null,
+      "old_price": null,
+      "vat_included": null,
+      "stock": null,
+      "images": [
+        "/images/products/calandre-gt-noire-mercedes-cls-w257-ahp-0001.webp"
+      ],
+      "specs": {
+        "Marque véhicule": "Mercedes",
+        "Modèle": "CLS W257",
+        "Année": "Non précisée",
+        "Compatibilité": "À confirmer selon VIN, finition et année",
+        "Disponibilité": "Annoncée disponible, à confirmer"
+      },
+      "fits_version_ids": [
+        1093
+      ],
+      "fits_model_ids": [
+        93
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 2,
+      "slug": "calandre-style-maybach-mercedes-w213-2021-ahp-0002",
+      "name": "Calandre style Maybach Mercedes W213 2021+",
+      "part_brand_id": 1,
+      "ref": "AHP-0002",
+      "oem_refs": [],
+      "category_id": 91,
+      "price": null,
+      "old_price": null,
+      "vat_included": null,
+      "stock": null,
+      "images": [
+        "/images/products/calandre-style-maybach-mercedes-w213-2021-ahp-0002.webp"
+      ],
+      "specs": {
+        "Marque véhicule": "Mercedes",
+        "Modèle": "W213",
+        "Année": "2021+",
+        "Compatibilité": "À confirmer selon VIN, finition et année",
+        "Disponibilité": "Annoncée disponible, à confirmer"
+      },
+      "fits_version_ids": [
+        1094
+      ],
+      "fits_model_ids": [
+        94
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 3,
+      "slug": "calandre-chromee-volkswagen-polo-2009-2014-ahp-0003",
+      "name": "Calandre chromée Volkswagen Polo 2009-2014",
+      "part_brand_id": 1,
+      "ref": "AHP-0003",
+      "oem_refs": [],
+      "category_id": 91,
+      "price": null,
+      "old_price": null,
+      "vat_included": null,
+      "stock": null,
+      "images": [
+        "/images/products/calandre-chromee-volkswagen-polo-2009-2014-ahp-0003.webp"
+      ],
+      "specs": {
+        "Marque véhicule": "Volkswagen",
+        "Modèle": "Polo",
+        "Année": "2009–2014",
+        "Compatibilité": "À confirmer selon VIN, finition et année",
+        "Disponibilité": "Annoncée disponible, à confirmer"
+      },
+      "fits_version_ids": [
+        1095
+      ],
+      "fits_model_ids": [
+        95
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 4,
+      "slug": "calandre-noire-volkswagen-touareg-2019-2024-ahp-0004",
+      "name": "Calandre noire Volkswagen Touareg 2019-2024",
+      "part_brand_id": 1,
+      "ref": "AHP-0004",
+      "oem_refs": [],
+      "category_id": 91,
+      "price": null,
+      "old_price": null,
+      "vat_included": null,
+      "stock": null,
+      "images": [
+        "/images/products/calandre-noire-volkswagen-touareg-2019-2024-ahp-0004.webp"
+      ],
+      "specs": {
+        "Marque véhicule": "Volkswagen",
+        "Modèle": "Touareg",
+        "Année": "2019–2024",
+        "Compatibilité": "À confirmer selon VIN, finition et année",
+        "Disponibilité": "Annoncée disponible, à confirmer"
+      },
+      "fits_version_ids": [
+        1096
+      ],
+      "fits_model_ids": [
+        96
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 5,
+      "slug": "baguette-daile-avant-volkswagen-tiguan-2016-ahp-0005",
+      "name": "Baguette d’aile avant Volkswagen Tiguan 2016+",
+      "part_brand_id": 1,
+      "ref": "AHP-0005",
+      "oem_refs": [],
+      "category_id": 96,
+      "price": null,
+      "old_price": null,
+      "vat_included": null,
+      "stock": null,
+      "images": [
+        "/images/products/baguette-daile-avant-volkswagen-tiguan-2016-ahp-0005.webp"
+      ],
+      "specs": {
+        "Marque véhicule": "Volkswagen",
+        "Modèle": "Tiguan",
+        "Année": "2016+",
+        "Compatibilité": "À confirmer selon VIN, finition et année",
+        "Disponibilité": "Annoncée disponible, à confirmer"
+      },
+      "fits_version_ids": [
+        1097
+      ],
+      "fits_model_ids": [
+        97
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 6,
+      "slug": "clignotant-de-retroviseur-audi-q5-2009-2017-ahp-0006",
+      "name": "Clignotant de rétroviseur Audi Q5 2009-2017",
+      "part_brand_id": 1,
+      "ref": "AHP-0006",
+      "oem_refs": [],
+      "category_id": 75,
+      "price": null,
+      "old_price": null,
+      "vat_included": null,
+      "stock": null,
+      "images": [
+        "/images/products/clignotant-de-retroviseur-audi-q5-2009-2017-ahp-0006.webp"
+      ],
+      "specs": {
+        "Marque véhicule": "Audi",
+        "Modèle": "Q5",
+        "Année": "2009–2017",
+        "Compatibilité": "À confirmer selon VIN, finition et année",
+        "Disponibilité": "Annoncée disponible, à confirmer"
+      },
+      "fits_version_ids": [
+        1098
+      ],
+      "fits_model_ids": [
+        98
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 7,
+      "slug": "grille-centrale-de-pare-chocs-opel-corsa-2021-ahp-0007",
+      "name": "Grille centrale de pare-chocs Opel Corsa 2021+",
+      "part_brand_id": 1,
+      "ref": "AHP-0007",
+      "oem_refs": [],
+      "category_id": 95,
+      "price": null,
+      "old_price": null,
+      "vat_included": null,
+      "stock": null,
+      "images": [
+        "/images/products/grille-centrale-de-pare-chocs-opel-corsa-2021-ahp-0007.webp"
+      ],
+      "specs": {
+        "Marque véhicule": "Opel",
+        "Modèle": "Corsa",
+        "Année": "2021+",
+        "Compatibilité": "À confirmer selon VIN, finition et année",
+        "Disponibilité": "Annoncée disponible, à confirmer"
+      },
+      "fits_version_ids": [
+        1099
+      ],
+      "fits_model_ids": [
+        99
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 8,
+      "slug": "optiques-avant-chromees-dacia-logan-2022-ahp-0008",
+      "name": "Optiques avant chromées Dacia Logan 2022",
+      "part_brand_id": 1,
+      "ref": "AHP-0008",
+      "oem_refs": [],
+      "category_id": 72,
+      "price": null,
+      "old_price": null,
+      "vat_included": null,
+      "stock": null,
+      "images": [
+        "/images/products/optiques-avant-chromees-dacia-logan-2022-ahp-0008.webp"
+      ],
+      "specs": {
+        "Marque véhicule": "Dacia",
+        "Modèle": "Logan",
+        "Année": "2022",
+        "Compatibilité": "À confirmer selon VIN, finition et année",
+        "Disponibilité": "Annoncée disponible, à confirmer"
+      },
+      "fits_version_ids": [
+        1100
+      ],
+      "fits_model_ids": [
+        100
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 9,
+      "slug": "feu-arriere-led-audi-q5-2018-ahp-0009",
+      "name": "Feu arrière LED Audi Q5 2018+",
+      "part_brand_id": 1,
+      "ref": "AHP-0009",
+      "oem_refs": [],
+      "category_id": 73,
+      "price": null,
+      "old_price": null,
+      "vat_included": null,
+      "stock": null,
+      "images": [
+        "/images/products/feu-arriere-led-audi-q5-2018-ahp-0009.webp"
+      ],
+      "specs": {
+        "Marque véhicule": "Audi",
+        "Modèle": "Q5",
+        "Année": "2018+",
+        "Compatibilité": "À confirmer selon VIN, finition et année",
+        "Disponibilité": "Annoncée disponible, à confirmer"
+      },
+      "fits_version_ids": [
+        1101
+      ],
+      "fits_model_ids": [
+        101
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 10,
+      "slug": "calandre-avant-peugeot-208-2024-ahp-0010",
+      "name": "Calandre avant Peugeot 208 2024+",
+      "part_brand_id": 1,
+      "ref": "AHP-0010",
+      "oem_refs": [],
+      "category_id": 91,
+      "price": null,
+      "old_price": null,
+      "vat_included": null,
+      "stock": null,
+      "images": [
+        "/images/products/calandre-avant-peugeot-208-2024-ahp-0010.webp"
+      ],
+      "specs": {
+        "Marque véhicule": "Peugeot",
+        "Modèle": "208",
+        "Année": "2024+",
+        "Compatibilité": "À confirmer selon VIN, finition et année",
+        "Disponibilité": "Annoncée disponible, à confirmer"
+      },
+      "fits_version_ids": [
+        1102
+      ],
+      "fits_model_ids": [
+        102
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 11,
+      "slug": "feux-arriere-led-volkswagen-golf-7-ahp-0011",
+      "name": "Feux arrière LED Volkswagen Golf 7",
+      "part_brand_id": 1,
+      "ref": "AHP-0011",
+      "oem_refs": [],
+      "category_id": 73,
+      "price": null,
+      "old_price": null,
+      "vat_included": null,
+      "stock": null,
+      "images": [
+        "/images/products/feux-arriere-led-volkswagen-golf-7-ahp-0011.webp"
+      ],
+      "specs": {
+        "Marque véhicule": "Volkswagen",
+        "Modèle": "Golf 7",
+        "Année": "Non précisée",
+        "Compatibilité": "À confirmer selon VIN, finition et année",
+        "Disponibilité": "Annoncée disponible, à confirmer"
+      },
+      "fits_version_ids": [
+        1103
+      ],
+      "fits_model_ids": [
+        103
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 12,
+      "slug": "pare-chocs-avant-complet-peugeot-3008-2017-ahp-0012",
+      "name": "Pare-chocs avant complet Peugeot 3008 2017+",
+      "part_brand_id": 1,
+      "ref": "AHP-0012",
+      "oem_refs": [],
+      "category_id": 97,
+      "price": null,
+      "old_price": null,
+      "vat_included": null,
+      "stock": null,
+      "images": [
+        "/images/products/pare-chocs-avant-complet-peugeot-3008-2017-ahp-0012.webp"
+      ],
+      "specs": {
+        "Marque véhicule": "Peugeot",
+        "Modèle": "3008",
+        "Année": "2017+",
+        "Compatibilité": "À confirmer selon VIN, finition et année",
+        "Disponibilité": "Annoncée disponible, à confirmer"
+      },
+      "fits_version_ids": [
+        1104
+      ],
+      "fits_model_ids": [
+        104
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 13,
+      "slug": "feu-antibrouillard-avant-volkswagen-golf-7-ahp-0013",
+      "name": "Feu antibrouillard avant Volkswagen Golf 7",
+      "part_brand_id": 1,
+      "ref": "AHP-0013",
+      "oem_refs": [],
+      "category_id": 74,
+      "price": null,
+      "old_price": null,
+      "vat_included": null,
+      "stock": null,
+      "images": [
+        "/images/products/feu-antibrouillard-avant-volkswagen-golf-7-ahp-0013.webp"
+      ],
+      "specs": {
+        "Marque véhicule": "Volkswagen",
+        "Modèle": "Golf 7",
+        "Année": "Non précisée",
+        "Compatibilité": "À confirmer selon VIN, finition et année",
+        "Disponibilité": "Annoncée disponible, à confirmer"
+      },
+      "fits_version_ids": [
+        1103
+      ],
+      "fits_model_ids": [
+        103
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 14,
+      "slug": "calandre-avant-chromee-volkswagen-tiguan-2016-ahp-0014",
+      "name": "Calandre avant chromée Volkswagen Tiguan 2016+",
+      "part_brand_id": 1,
+      "ref": "AHP-0014",
+      "oem_refs": [],
+      "category_id": 91,
+      "price": null,
+      "old_price": null,
+      "vat_included": null,
+      "stock": null,
+      "images": [
+        "/images/products/calandre-avant-chromee-volkswagen-tiguan-2016-ahp-0014.webp"
+      ],
+      "specs": {
+        "Marque véhicule": "Volkswagen",
+        "Modèle": "Tiguan",
+        "Année": "2016+",
+        "Compatibilité": "À confirmer selon VIN, finition et année",
+        "Disponibilité": "Annoncée disponible, à confirmer"
+      },
+      "fits_version_ids": [
+        1097
+      ],
+      "fits_model_ids": [
+        97
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 15,
+      "slug": "pare-chocs-avant-gti-volkswagen-golf-7-gti-2013-ahp-0015",
+      "name": "Pare-chocs avant GTI Volkswagen Golf 7 GTI 2013+",
+      "part_brand_id": 1,
+      "ref": "AHP-0015",
+      "oem_refs": [],
+      "category_id": 97,
+      "price": null,
+      "old_price": null,
+      "vat_included": null,
+      "stock": null,
+      "images": [
+        "/images/products/pare-chocs-avant-gti-volkswagen-golf-7-gti-2013-ahp-0015.webp"
+      ],
+      "specs": {
+        "Marque véhicule": "Volkswagen",
+        "Modèle": "Golf 7 GTI",
+        "Année": "2013+",
+        "Compatibilité": "À confirmer selon VIN, finition et année",
+        "Disponibilité": "Annoncée disponible, à confirmer"
+      },
+      "fits_version_ids": [
+        1105
+      ],
+      "fits_model_ids": [
+        105
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 16,
+      "slug": "optique-avant-dacia-logan-2017-ahp-0016",
+      "name": "Optique avant Dacia Logan 2017+",
+      "part_brand_id": 1,
+      "ref": "AHP-0016",
+      "oem_refs": [],
+      "category_id": 72,
+      "price": null,
+      "old_price": null,
+      "vat_included": null,
+      "stock": null,
+      "images": [
+        "/images/products/optique-avant-dacia-logan-2017-ahp-0016.webp"
+      ],
+      "specs": {
+        "Marque véhicule": "Dacia",
+        "Modèle": "Logan",
+        "Année": "2017+",
+        "Compatibilité": "À confirmer selon VIN, finition et année",
+        "Disponibilité": "Annoncée disponible, à confirmer"
+      },
+      "fits_version_ids": [
+        1106
+      ],
+      "fits_model_ids": [
+        106
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 17,
+      "slug": "feu-arriere-volkswagen-caddy-2020-ahp-0017",
+      "name": "Feu arrière Volkswagen Caddy 2020+",
+      "part_brand_id": 1,
+      "ref": "AHP-0017",
+      "oem_refs": [],
+      "category_id": 73,
+      "price": null,
+      "old_price": null,
+      "vat_included": null,
+      "stock": null,
+      "images": [
+        "/images/products/feu-arriere-volkswagen-caddy-2020-ahp-0017.webp"
+      ],
+      "specs": {
+        "Marque véhicule": "Volkswagen",
+        "Modèle": "Caddy",
+        "Année": "2020+",
+        "Compatibilité": "À confirmer selon VIN, finition et année",
+        "Disponibilité": "Annoncée disponible, à confirmer"
+      },
+      "fits_version_ids": [
+        1107
+      ],
+      "fits_model_ids": [
+        107
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 18,
+      "slug": "calandre-avant-opel-corsa-2019-ahp-0018",
+      "name": "Calandre avant Opel Corsa 2019+",
+      "part_brand_id": 1,
+      "ref": "AHP-0018",
+      "oem_refs": [],
+      "category_id": 91,
+      "price": null,
+      "old_price": null,
+      "vat_included": null,
+      "stock": null,
+      "images": [
+        "/images/products/calandre-avant-opel-corsa-2019-ahp-0018.webp"
+      ],
+      "specs": {
+        "Marque véhicule": "Opel",
+        "Modèle": "Corsa",
+        "Année": "2019+",
+        "Compatibilité": "À confirmer selon VIN, finition et année",
+        "Disponibilité": "Annoncée disponible, à confirmer"
+      },
+      "fits_version_ids": [
+        1108
+      ],
+      "fits_model_ids": [
+        108
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 19,
+      "slug": "feu-arriere-full-option-volkswagen-caddy-2021-ahp-0019",
+      "name": "Feu arrière Full Option Volkswagen Caddy 2021",
+      "part_brand_id": 1,
+      "ref": "AHP-0019",
+      "oem_refs": [],
+      "category_id": 73,
+      "price": null,
+      "old_price": null,
+      "vat_included": null,
+      "stock": null,
+      "images": [
+        "/images/products/feu-arriere-full-option-volkswagen-caddy-2021-ahp-0019.webp"
+      ],
+      "specs": {
+        "Marque véhicule": "Volkswagen",
+        "Modèle": "Caddy",
+        "Année": "2021",
+        "Compatibilité": "À confirmer selon VIN, finition et année",
+        "Disponibilité": "Annoncée disponible, à confirmer"
+      },
+      "fits_version_ids": [
+        1109
+      ],
+      "fits_model_ids": [
+        109
+      ],
+      "rating_avg": 0,
+      "rating_count": 0,
+      "is_featured": false,
+      "is_active": true
+    }
+  ]
+}

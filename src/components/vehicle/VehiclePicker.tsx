@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion } from 'motion/react';
@@ -7,6 +8,7 @@ import { useVehicleBrands, useModels, useVersions } from '@/hooks/useCatalog';
 import { modelLabel, versionLabel, modelSlug, versionSlug } from '@/services/format';
 import { useGarage } from '@/store';
 import { pushToast } from '@/components/ui/Toast';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import type { VehicleBrand, VehicleModel, VehicleVersion } from '@/types';
 import { cn } from '@/lib/cn';
 
@@ -14,6 +16,7 @@ interface OptionRow {
   value: number;
   label: string;
   hint?: string;
+  image?: string;
 }
 
 function BottomSheet({
@@ -52,19 +55,19 @@ function BottomSheet({
     };
   }, [open, onClose]);
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {open && (
         <>
           <motion.div
-            className="fixed inset-0 z-[80] bg-navy-950/60 backdrop-blur-sm"
+            className="fixed inset-0 z-[120] bg-navy-950/60 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
           />
           <motion.div
-            className="safe-bottom fixed inset-x-0 bottom-0 z-[90] mx-auto max-h-[min(78dvh,44rem)] w-full max-w-lg rounded-t-3xl border border-line bg-card shadow-lift"
+            className="safe-bottom fixed inset-x-0 bottom-0 z-[130] mx-auto max-h-[min(78dvh,44rem)] w-full max-w-lg rounded-t-3xl border border-line bg-card shadow-lift"
             initial={{ y: '100%' }}
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
@@ -105,9 +108,12 @@ function BottomSheet({
                     role="option"
                     aria-selected="false"
                   >
-                    <span>
+                    <span className="flex min-w-0 items-center gap-3">
+                      {o.image && <BrandLogo name={o.label} src={o.image} size="sm" />}
+                      <span className="min-w-0">
                       <span className="block text-base font-medium text-ink">{o.label}</span>
                       {o.hint && <span className="block text-sm text-muted">{o.hint}</span>}
+                      </span>
                     </span>
                     <Check className="h-4 w-4 text-primary opacity-0" aria-hidden />
                   </button>
@@ -120,7 +126,8 @@ function BottomSheet({
           </motion.div>
         </>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
 
@@ -196,7 +203,7 @@ export function VehiclePicker({ compact = false }: { compact?: boolean }) {
         open={sheet === 'brand'}
         title={t('home.brand')}
         loading={loadingBrands}
-        options={(brands ?? []).map((b: VehicleBrand) => ({ value: b.id, label: b.name }))}
+        options={(brands ?? []).map((b: VehicleBrand) => ({ value: b.id, label: b.name, image: b.logo }))}
         onSelect={(id) => {
           setBrandId(id);
           setModelId(null);
@@ -224,7 +231,7 @@ export function VehiclePicker({ compact = false }: { compact?: boolean }) {
         options={(versions ?? []).map((v: VehicleVersion) => ({
           value: v.id,
           label: versionLabel(v),
-          hint: v.fuel === 'diesel' ? 'Diesel' : 'Essence',
+          hint: v.fuel === 'non renseigné' ? undefined : v.fuel === 'diesel' ? 'Diesel' : v.fuel === 'hybride' ? 'Hybride' : 'Essence',
         }))}
         onSelect={(id) => {
           setVersionId(id);

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
-import { ShoppingCart, Check, PackageX, ImageOff, CircleCheck } from 'lucide-react';
+import { ShoppingCart, Check, PackageX, ImageOff, CircleCheck, CircleAlert } from 'lucide-react';
 import type { Product } from '@/types';
 import { usePartBrands } from '@/hooks/useCatalog';
 import { useCart } from '@/store';
@@ -150,7 +150,7 @@ export function ProductCard({ product }: { product: Product }) {
               <span className="tnum">{t('common.reference')} : {product.ref}</span>
             </p>
           </div>
-          <RatingStars avg={product.rating_avg} count={product.rating_count} />
+          {!product.rating_is_demo && <RatingStars avg={product.rating_avg} count={product.rating_count} />}
         </div>
 
         <div className="mt-auto flex flex-col gap-2 pt-2 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
@@ -161,10 +161,16 @@ export function ProductCard({ product }: { product: Product }) {
               )}
               <span className="font-display text-lg font-bold text-ink tnum">{formatPrice(product.price)}</span>
             </div>
-            <p className="text-xs text-muted">{t('common.vatIncluded')}</p>
-            <p className={cn('mt-1 flex items-center gap-1.5 text-sm font-semibold', inStock ? 'text-success' : 'text-danger')}>
-              {inStock ? <CircleCheck className="h-4 w-4" aria-hidden /> : <PackageX className="h-4 w-4" aria-hidden />}
-              {inStock
+            <p className="text-xs text-muted">
+              {product.price_is_estimate ? t('common.estimatedPrice') : null}
+              {product.price_is_estimate && <span aria-hidden> · </span>}
+              {product.vat_included ? t('common.vatIncluded') : t('common.vatUnknown')}
+            </p>
+            <p className={cn('mt-1 flex items-center gap-1.5 text-sm font-semibold', product.stock_is_assumed ? 'text-warning' : inStock ? 'text-success' : 'text-danger')}>
+              {product.stock_is_assumed ? <CircleAlert className="h-4 w-4" aria-hidden /> : inStock ? <CircleCheck className="h-4 w-4" aria-hidden /> : <PackageX className="h-4 w-4" aria-hidden />}
+              {product.stock_is_assumed
+                ? t('common.stockToConfirm')
+                : inStock
                 ? product.stock <= 3
                   ? t('common.onlyXLeft', { count: product.stock })
                   : t('common.inStock')

@@ -9,6 +9,9 @@
     "outOfStockButton": "غير متوفر",
     "onlyXLeft": "بقي {{count}} فقط في المخزون",
     "vatIncluded": "الثمن يشمل الضريبة 20%",
+    "vatUnknown": "الضريبة تحتاج إلى تأكيد",
+    "estimatedPrice": "ثمن تقريبي",
+    "stockToConfirm": "التوفر يحتاج إلى تأكيد",
     "back": "رجوع",
     "home": "الرئيسية",
     "loading": "جار التحميل…",
@@ -35,7 +38,12 @@
     "close": "إغلاق",
     "reviews": "تقييم",
     "noResults": "لا توجد نتائج",
-    "noResultsDesc": "جرب بحثاً آخر أو عدّل الفلاتر."
+    "noResultsDesc": "جرب بحثاً آخر أو عدّل الفلاتر.",
+    "slideshowControls": "عناصر التحكم في عرض الصور",
+    "showSlide": "عرض الصورة {{count}}",
+    "pauseSlideshow": "إيقاف عرض الصور مؤقتاً",
+    "playSlideshow": "متابعة عرض الصور",
+    "whatsappContact": "تواصل معنا عبر واتساب"
   },
   "home": {
     "heroTitle": "ابدأ بحثك باختيار سيارتك",

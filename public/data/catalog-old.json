@@ -1,0 +1,2470 @@
+{
+  "vehicle_brands": [
+    {
+      "id": 1,
+      "name": "Dacia",
+      "slug": "dacia",
+      "logo": "/images/brands/dacia.svg"
+    },
+    {
+      "id": 2,
+      "name": "Renault",
+      "slug": "renault",
+      "logo": "/images/brands/renault.svg"
+    },
+    {
+      "id": 3,
+      "name": "Peugeot",
+      "slug": "peugeot",
+      "logo": "/images/brands/peugeot.svg"
+    },
+    {
+      "id": 4,
+      "name": "Citroën",
+      "slug": "citroen",
+      "logo": "/images/brands/citroen.svg"
+    },
+    {
+      "id": 5,
+      "name": "Volkswagen",
+      "slug": "volkswagen",
+      "logo": "/images/brands/volkswagen.svg"
+    },
+    {
+      "id": 6,
+      "name": "Skoda",
+      "slug": "skoda",
+      "logo": "/images/brands/skoda.svg"
+    },
+    {
+      "id": 7,
+      "name": "Seat",
+      "slug": "seat",
+      "logo": "/images/brands/seat.svg"
+    },
+    {
+      "id": 8,
+      "name": "Opel",
+      "slug": "opel",
+      "logo": "/images/brands/opel.svg"
+    },
+    {
+      "id": 9,
+      "name": "Ford",
+      "slug": "ford",
+      "logo": "/images/brands/ford.svg"
+    },
+    {
+      "id": 10,
+      "name": "Hyundai",
+      "slug": "hyundai",
+      "logo": "/images/brands/hyundai.svg"
+    },
+    {
+      "id": 11,
+      "name": "Toyota",
+      "slug": "toyota",
+      "logo": "/images/brands/toyota.svg"
+    },
+    {
+      "id": 12,
+      "name": "Mercedes",
+      "slug": "mercedes",
+      "logo": "/images/brands/mercedes.svg"
+    }
+  ],
+  "vehicle_models": [
+    {
+      "id": 10,
+      "brand_id": 1,
+      "name": "Sandero",
+      "year_from": 2008,
+      "year_to": 2020
+    },
+    {
+      "id": 11,
+      "brand_id": 1,
+      "name": "Logan",
+      "year_from": 2004,
+      "year_to": 2020
+    },
+    {
+      "id": 12,
+      "brand_id": 1,
+      "name": "Duster",
+      "year_from": 2010,
+      "year_to": 2021
+    },
+    {
+      "id": 13,
+      "brand_id": 2,
+      "name": "Clio IV",
+      "year_from": 2012,
+      "year_to": 2019
+    },
+    {
+      "id": 14,
+      "brand_id": 2,
+      "name": "Megane III",
+      "year_from": 2008,
+      "year_to": 2016
+    },
+    {
+      "id": 15,
+      "brand_id": 2,
+      "name": "Kangoo II",
+      "year_from": 2008,
+      "year_to": 2021
+    },
+    {
+      "id": 16,
+      "brand_id": 3,
+      "name": "208",
+      "year_from": 2012,
+      "year_to": 2019
+    },
+    {
+      "id": 17,
+      "brand_id": 3,
+      "name": "308",
+      "year_from": 2007,
+      "year_to": 2020
+    },
+    {
+      "id": 18,
+      "brand_id": 3,
+      "name": "Partner",
+      "year_from": 2008,
+      "year_to": 2018
+    },
+    {
+      "id": 19,
+      "brand_id": 4,
+      "name": "C3",
+      "year_from": 2009,
+      "year_to": 2016
+    },
+    {
+      "id": 20,
+      "brand_id": 4,
+      "name": "C4",
+      "year_from": 2010,
+      "year_to": 2018
+    },
+    {
+      "id": 21,
+      "brand_id": 4,
+      "name": "Berlingo",
+      "year_from": 2008,
+      "year_to": 2018
+    },
+    {
+      "id": 22,
+      "brand_id": 5,
+      "name": "Golf 7",
+      "year_from": 2012,
+      "year_to": 2020
+    },
+    {
+      "id": 23,
+      "brand_id": 5,
+      "name": "Polo",
+      "year_from": 2009,
+      "year_to": 2017
+    },
+    {
+      "id": 24,
+      "brand_id": 5,
+      "name": "Caddy",
+      "year_from": 2010,
+      "year_to": 2020
+    },
+    {
+      "id": 25,
+      "brand_id": 6,
+      "name": "Octavia III",
+      "year_from": 2013,
+      "year_to": 2020
+    },
+    {
+      "id": 26,
+      "brand_id": 6,
+      "name": "Fabia III",
+      "year_from": 2014,
+      "year_to": 2021
+    },
+    {
+      "id": 27,
+      "brand_id": 7,
+      "name": "Ibiza",
+      "year_from": 2008,
+      "year_to": 2017
+    },
+    {
+      "id": 28,
+      "brand_id": 7,
+      "name": "Leon",
+      "year_from": 2012,
+      "year_to": 2020
+    },
+    {
+      "id": 29,
+      "brand_id": 8,
+      "name": "Corsa D",
+      "year_from": 2006,
+      "year_to": 2014
+    },
+    {
+      "id": 30,
+      "brand_id": 8,
+      "name": "Astra J",
+      "year_from": 2009,
+      "year_to": 2015
+    },
+    {
+      "id": 31,
+      "brand_id": 9,
+      "name": "Fiesta",
+      "year_from": 2008,
+      "year_to": 2017
+    },
+    {
+      "id": 32,
+      "brand_id": 9,
+      "name": "Focus",
+      "year_from": 2011,
+      "year_to": 2018
+    },
+    {
+      "id": 33,
+      "brand_id": 10,
+      "name": "i10",
+      "year_from": 2013,
+      "year_to": 2019
+    },
+    {
+      "id": 34,
+      "brand_id": 10,
+      "name": "i20",
+      "year_from": 2014,
+      "year_to": 2020
+    },
+    {
+      "id": 35,
+      "brand_id": 10,
+      "name": "Tucson",
+      "year_from": 2015,
+      "year_to": 2020
+    },
+    {
+      "id": 36,
+      "brand_id": 11,
+      "name": "Yaris",
+      "year_from": 2011,
+      "year_to": 2019
+    },
+    {
+      "id": 37,
+      "brand_id": 11,
+      "name": "Corolla",
+      "year_from": 2013,
+      "year_to": 2019
+    },
+    {
+      "id": 38,
+      "brand_id": 12,
+      "name": "Classe A",
+      "year_from": 2012,
+      "year_to": 2018
+    },
+    {
+      "id": 39,
+      "brand_id": 12,
+      "name": "Classe C",
+      "year_from": 2014,
+      "year_to": 2020
+    }
+  ],
+  "vehicle_versions": [
+    {
+      "id": 100,
+      "model_id": 10,
+      "name": "1.4 TSI",
+      "kw": 92,
+      "hp": 125,
+      "fuel": "essence",
+      "year_from": 2008,
+      "year_to": 2020
+    },
+    {
+      "id": 101,
+      "model_id": 10,
+      "name": "1.5 dCi",
+      "kw": 81,
+      "hp": 110,
+      "fuel": "diesel",
+      "year_from": 2008,
+      "year_to": 2020
+    },
+    {
+      "id": 102,
+      "model_id": 10,
+      "name": "1.9 dCi",
+      "kw": 96,
+      "hp": 130,
+      "fuel": "diesel",
+      "year_from": 2008,
+      "year_to": 2020
+    },
+    {
+      "id": 103,
+      "model_id": 11,
+      "name": "1.5 dCi",
+      "kw": 81,
+      "hp": 110,
+      "fuel": "diesel",
+      "year_from": 2004,
+      "year_to": 2020
+    },
+    {
+      "id": 104,
+      "model_id": 11,
+      "name": "2.0 HDi",
+      "kw": 100,
+      "hp": 136,
+      "fuel": "diesel",
+      "year_from": 2004,
+      "year_to": 2020
+    },
+    {
+      "id": 105,
+      "model_id": 11,
+      "name": "1.4 16V",
+      "kw": 73,
+      "hp": 100,
+      "fuel": "essence",
+      "year_from": 2004,
+      "year_to": 2020
+    },
+    {
+      "id": 106,
+      "model_id": 12,
+      "name": "1.9 dCi",
+      "kw": 96,
+      "hp": 130,
+      "fuel": "diesel",
+      "year_from": 2010,
+      "year_to": 2021
+    },
+    {
+      "id": 107,
+      "model_id": 12,
+      "name": "1.2 PureTech",
+      "kw": 60,
+      "hp": 82,
+      "fuel": "essence",
+      "year_from": 2010,
+      "year_to": 2021
+    },
+    {
+      "id": 108,
+      "model_id": 12,
+      "name": "1.5 dCi",
+      "kw": 66,
+      "hp": 90,
+      "fuel": "diesel",
+      "year_from": 2010,
+      "year_to": 2021
+    },
+    {
+      "id": 109,
+      "model_id": 13,
+      "name": "1.4 16V",
+      "kw": 73,
+      "hp": 100,
+      "fuel": "essence",
+      "year_from": 2012,
+      "year_to": 2019
+    },
+    {
+      "id": 110,
+      "model_id": 13,
+      "name": "1.4 TSI",
+      "kw": 92,
+      "hp": 125,
+      "fuel": "essence",
+      "year_from": 2012,
+      "year_to": 2019
+    },
+    {
+      "id": 111,
+      "model_id": 13,
+      "name": "1.5 dCi",
+      "kw": 66,
+      "hp": 90,
+      "fuel": "diesel",
+      "year_from": 2012,
+      "year_to": 2019
+    },
+    {
+      "id": 112,
+      "model_id": 14,
+      "name": "1.6 HDi",
+      "kw": 68,
+      "hp": 92,
+      "fuel": "diesel",
+      "year_from": 2008,
+      "year_to": 2016
+    },
+    {
+      "id": 113,
+      "model_id": 14,
+      "name": "1.5 dCi",
+      "kw": 81,
+      "hp": 110,
+      "fuel": "diesel",
+      "year_from": 2008,
+      "year_to": 2016
+    },
+    {
+      "id": 114,
+      "model_id": 15,
+      "name": "1.2 16V",
+      "kw": 55,
+      "hp": 75,
+      "fuel": "essence",
+      "year_from": 2008,
+      "year_to": 2021
+    },
+    {
+      "id": 115,
+      "model_id": 15,
+      "name": "1.9 dCi",
+      "kw": 96,
+      "hp": 130,
+      "fuel": "diesel",
+      "year_from": 2008,
+      "year_to": 2021
+    },
+    {
+      "id": 116,
+      "model_id": 16,
+      "name": "1.5 dCi",
+      "kw": 81,
+      "hp": 110,
+      "fuel": "diesel",
+      "year_from": 2012,
+      "year_to": 2019
+    },
+    {
+      "id": 117,
+      "model_id": 16,
+      "name": "1.4 TSI",
+      "kw": 92,
+      "hp": 125,
+      "fuel": "essence",
+      "year_from": 2012,
+      "year_to": 2019
+    },
+    {
+      "id": 118,
+      "model_id": 17,
+      "name": "1.5 dCi",
+      "kw": 81,
+      "hp": 110,
+      "fuel": "diesel",
+      "year_from": 2007,
+      "year_to": 2020
+    },
+    {
+      "id": 119,
+      "model_id": 17,
+      "name": "1.6 16V",
+      "kw": 78,
+      "hp": 106,
+      "fuel": "essence",
+      "year_from": 2007,
+      "year_to": 2020
+    },
+    {
+      "id": 120,
+      "model_id": 17,
+      "name": "1.2 TSI",
+      "kw": 77,
+      "hp": 105,
+      "fuel": "essence",
+      "year_from": 2007,
+      "year_to": 2020
+    },
+    {
+      "id": 121,
+      "model_id": 18,
+      "name": "1.6 TDI",
+      "kw": 77,
+      "hp": 105,
+      "fuel": "diesel",
+      "year_from": 2008,
+      "year_to": 2018
+    },
+    {
+      "id": 122,
+      "model_id": 18,
+      "name": "1.6 VVT",
+      "kw": 90,
+      "hp": 122,
+      "fuel": "essence",
+      "year_from": 2008,
+      "year_to": 2018
+    },
+    {
+      "id": 123,
+      "model_id": 18,
+      "name": "1.2 16V",
+      "kw": 55,
+      "hp": 75,
+      "fuel": "essence",
+      "year_from": 2008,
+      "year_to": 2018
+    },
+    {
+      "id": 124,
+      "model_id": 19,
+      "name": "1.6 16V",
+      "kw": 78,
+      "hp": 106,
+      "fuel": "essence",
+      "year_from": 2009,
+      "year_to": 2016
+    },
+    {
+      "id": 125,
+      "model_id": 19,
+      "name": "1.9 dCi",
+      "kw": 96,
+      "hp": 130,
+      "fuel": "diesel",
+      "year_from": 2009,
+      "year_to": 2016
+    },
+    {
+      "id": 126,
+      "model_id": 20,
+      "name": "1.4 TSI",
+      "kw": 92,
+      "hp": 125,
+      "fuel": "essence",
+      "year_from": 2010,
+      "year_to": 2018
+    },
+    {
+      "id": 127,
+      "model_id": 20,
+      "name": "1.5 dCi",
+      "kw": 81,
+      "hp": 110,
+      "fuel": "diesel",
+      "year_from": 2010,
+      "year_to": 2018
+    },
+    {
+      "id": 128,
+      "model_id": 20,
+      "name": "1.9 dCi",
+      "kw": 96,
+      "hp": 130,
+      "fuel": "diesel",
+      "year_from": 2010,
+      "year_to": 2018
+    },
+    {
+      "id": 129,
+      "model_id": 21,
+      "name": "1.6 VVT",
+      "kw": 90,
+      "hp": 122,
+      "fuel": "essence",
+      "year_from": 2008,
+      "year_to": 2018
+    },
+    {
+      "id": 130,
+      "model_id": 21,
+      "name": "1.6 TDI",
+      "kw": 77,
+      "hp": 105,
+      "fuel": "diesel",
+      "year_from": 2008,
+      "year_to": 2018
+    },
+    {
+      "id": 131,
+      "model_id": 21,
+      "name": "1.2 TSI",
+      "kw": 77,
+      "hp": 105,
+      "fuel": "essence",
+      "year_from": 2008,
+      "year_to": 2018
+    },
+    {
+      "id": 132,
+      "model_id": 22,
+      "name": "1.5 dCi",
+      "kw": 81,
+      "hp": 110,
+      "fuel": "diesel",
+      "year_from": 2012,
+      "year_to": 2020
+    },
+    {
+      "id": 133,
+      "model_id": 22,
+      "name": "1.6 HDi",
+      "kw": 68,
+      "hp": 92,
+      "fuel": "diesel",
+      "year_from": 2012,
+      "year_to": 2020
+    },
+    {
+      "id": 134,
+      "model_id": 23,
+      "name": "1.6 TDI",
+      "kw": 77,
+      "hp": 105,
+      "fuel": "diesel",
+      "year_from": 2009,
+      "year_to": 2017
+    },
+    {
+      "id": 135,
+      "model_id": 23,
+      "name": "1.6 HDi",
+      "kw": 68,
+      "hp": 92,
+      "fuel": "diesel",
+      "year_from": 2009,
+      "year_to": 2017
+    },
+    {
+      "id": 136,
+      "model_id": 23,
+      "name": "1.5 dCi",
+      "kw": 81,
+      "hp": 110,
+      "fuel": "diesel",
+      "year_from": 2009,
+      "year_to": 2017
+    },
+    {
+      "id": 137,
+      "model_id": 24,
+      "name": "1.5 dCi",
+      "kw": 81,
+      "hp": 110,
+      "fuel": "diesel",
+      "year_from": 2010,
+      "year_to": 2020
+    },
+    {
+      "id": 138,
+      "model_id": 24,
+      "name": "1.6 TDI",
+      "kw": 77,
+      "hp": 105,
+      "fuel": "diesel",
+      "year_from": 2010,
+      "year_to": 2020
+    },
+    {
+      "id": 139,
+      "model_id": 25,
+      "name": "2.0 HDi",
+      "kw": 100,
+      "hp": 136,
+      "fuel": "diesel",
+      "year_from": 2013,
+      "year_to": 2020
+    },
+    {
+      "id": 140,
+      "model_id": 25,
+      "name": "1.6 VVT",
+      "kw": 90,
+      "hp": 122,
+      "fuel": "essence",
+      "year_from": 2013,
+      "year_to": 2020
+    },
+    {
+      "id": 141,
+      "model_id": 26,
+      "name": "2.0 HDi",
+      "kw": 100,
+      "hp": 136,
+      "fuel": "diesel",
+      "year_from": 2014,
+      "year_to": 2021
+    },
+    {
+      "id": 142,
+      "model_id": 26,
+      "name": "1.6 16V",
+      "kw": 78,
+      "hp": 106,
+      "fuel": "essence",
+      "year_from": 2014,
+      "year_to": 2021
+    },
+    {
+      "id": 143,
+      "model_id": 27,
+      "name": "1.6 HDi",
+      "kw": 68,
+      "hp": 92,
+      "fuel": "diesel",
+      "year_from": 2008,
+      "year_to": 2017
+    },
+    {
+      "id": 144,
+      "model_id": 27,
+      "name": "1.2 TSI",
+      "kw": 77,
+      "hp": 105,
+      "fuel": "essence",
+      "year_from": 2008,
+      "year_to": 2017
+    },
+    {
+      "id": 145,
+      "model_id": 28,
+      "name": "1.4 TSI",
+      "kw": 92,
+      "hp": 125,
+      "fuel": "essence",
+      "year_from": 2012,
+      "year_to": 2020
+    },
+    {
+      "id": 146,
+      "model_id": 28,
+      "name": "1.2 16V",
+      "kw": 55,
+      "hp": 75,
+      "fuel": "essence",
+      "year_from": 2012,
+      "year_to": 2020
+    },
+    {
+      "id": 147,
+      "model_id": 28,
+      "name": "1.6 HDi",
+      "kw": 68,
+      "hp": 92,
+      "fuel": "diesel",
+      "year_from": 2012,
+      "year_to": 2020
+    },
+    {
+      "id": 148,
+      "model_id": 29,
+      "name": "1.9 dCi",
+      "kw": 96,
+      "hp": 130,
+      "fuel": "diesel",
+      "year_from": 2006,
+      "year_to": 2014
+    },
+    {
+      "id": 149,
+      "model_id": 29,
+      "name": "1.6 TDI",
+      "kw": 77,
+      "hp": 105,
+      "fuel": "diesel",
+      "year_from": 2006,
+      "year_to": 2014
+    },
+    {
+      "id": 150,
+      "model_id": 30,
+      "name": "1.6 HDi",
+      "kw": 68,
+      "hp": 92,
+      "fuel": "diesel",
+      "year_from": 2009,
+      "year_to": 2015
+    },
+    {
+      "id": 151,
+      "model_id": 30,
+      "name": "1.2 16V",
+      "kw": 55,
+      "hp": 75,
+      "fuel": "essence",
+      "year_from": 2009,
+      "year_to": 2015
+    },
+    {
+      "id": 152,
+      "model_id": 31,
+      "name": "1.5 dCi",
+      "kw": 81,
+      "hp": 110,
+      "fuel": "diesel",
+      "year_from": 2008,
+      "year_to": 2017
+    },
+    {
+      "id": 153,
+      "model_id": 31,
+      "name": "1.6 16V",
+      "kw": 78,
+      "hp": 106,
+      "fuel": "essence",
+      "year_from": 2008,
+      "year_to": 2017
+    },
+    {
+      "id": 154,
+      "model_id": 31,
+      "name": "1.4 16V",
+      "kw": 73,
+      "hp": 100,
+      "fuel": "essence",
+      "year_from": 2008,
+      "year_to": 2017
+    },
+    {
+      "id": 155,
+      "model_id": 32,
+      "name": "1.6 TDI",
+      "kw": 77,
+      "hp": 105,
+      "fuel": "diesel",
+      "year_from": 2011,
+      "year_to": 2018
+    },
+    {
+      "id": 156,
+      "model_id": 32,
+      "name": "1.4 16V",
+      "kw": 73,
+      "hp": 100,
+      "fuel": "essence",
+      "year_from": 2011,
+      "year_to": 2018
+    },
+    {
+      "id": 157,
+      "model_id": 32,
+      "name": "1.5 dCi",
+      "kw": 81,
+      "hp": 110,
+      "fuel": "diesel",
+      "year_from": 2011,
+      "year_to": 2018
+    },
+    {
+      "id": 158,
+      "model_id": 33,
+      "name": "1.6 16V",
+      "kw": 78,
+      "hp": 106,
+      "fuel": "essence",
+      "year_from": 2013,
+      "year_to": 2019
+    },
+    {
+      "id": 159,
+      "model_id": 33,
+      "name": "1.6 HDi",
+      "kw": 68,
+      "hp": 92,
+      "fuel": "diesel",
+      "year_from": 2013,
+      "year_to": 2019
+    },
+    {
+      "id": 160,
+      "model_id": 34,
+      "name": "1.5 dCi",
+      "kw": 81,
+      "hp": 110,
+      "fuel": "diesel",
+      "year_from": 2014,
+      "year_to": 2020
+    },
+    {
+      "id": 161,
+      "model_id": 34,
+      "name": "1.9 dCi",
+      "kw": 96,
+      "hp": 130,
+      "fuel": "diesel",
+      "year_from": 2014,
+      "year_to": 2020
+    },
+    {
+      "id": 162,
+      "model_id": 35,
+      "name": "1.5 dCi",
+      "kw": 81,
+      "hp": 110,
+      "fuel": "diesel",
+      "year_from": 2015,
+      "year_to": 2020
+    },
+    {
+      "id": 163,
+      "model_id": 35,
+      "name": "1.6 16V",
+      "kw": 78,
+      "hp": 106,
+      "fuel": "essence",
+      "year_from": 2015,
+      "year_to": 2020
+    },
+    {
+      "id": 164,
+      "model_id": 35,
+      "name": "1.2 TSI",
+      "kw": 77,
+      "hp": 105,
+      "fuel": "essence",
+      "year_from": 2015,
+      "year_to": 2020
+    },
+    {
+      "id": 165,
+      "model_id": 36,
+      "name": "1.2 TSI",
+      "kw": 77,
+      "hp": 105,
+      "fuel": "essence",
+      "year_from": 2011,
+      "year_to": 2019
+    },
+    {
+      "id": 166,
+      "model_id": 36,
+      "name": "1.2 16V",
+      "kw": 55,
+      "hp": 75,
+      "fuel": "essence",
+      "year_from": 2011,
+      "year_to": 2019
+    },
+    {
+      "id": 167,
+      "model_id": 37,
+      "name": "1.2 TSI",
+      "kw": 77,
+      "hp": 105,
+      "fuel": "essence",
+      "year_from": 2013,
+      "year_to": 2019
+    },
+    {
+      "id": 168,
+      "model_id": 37,
+      "name": "1.2 PureTech",
+      "kw": 60,
+      "hp": 82,
+      "fuel": "essence",
+      "year_from": 2013,
+      "year_to": 2019
+    },
+    {
+      "id": 169,
+      "model_id": 38,
+      "name": "1.6 TDI",
+      "kw": 77,
+      "hp": 105,
+      "fuel": "diesel",
+      "year_from": 2012,
+      "year_to": 2018
+    },
+    {
+      "id": 170,
+      "model_id": 38,
+      "name": "1.6 HDi",
+      "kw": 68,
+      "hp": 92,
+      "fuel": "diesel",
+      "year_from": 2012,
+      "year_to": 2018
+    },
+    {
+      "id": 171,
+      "model_id": 39,
+      "name": "1.9 dCi",
+      "kw": 96,
+      "hp": 130,
+      "fuel": "diesel",
+      "year_from": 2014,
+      "year_to": 2020
+    },
+    {
+      "id": 172,
+      "model_id": 39,
+      "name": "1.6 TDI",
+      "kw": 77,
+      "hp": 105,
+      "fuel": "diesel",
+      "year_from": 2014,
+      "year_to": 2020
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "parent_id": null,
+      "name": "Freinage",
+      "slug": "freinage",
+      "image": "/images/cat/brakes.webp",
+      "is_top": true
+    },
+    {
+      "id": 11,
+      "parent_id": 1,
+      "name": "Plaquettes de frein",
+      "slug": "plaquettes-de-frein"
+    },
+    {
+      "id": 12,
+      "parent_id": 1,
+      "name": "Disques de frein",
+      "slug": "disques-de-frein"
+    },
+    {
+      "id": 2,
+      "parent_id": null,
+      "name": "Filtres",
+      "slug": "filtres",
+      "image": "/images/cat/filters.webp",
+      "is_top": true
+    },
+    {
+      "id": 21,
+      "parent_id": 2,
+      "name": "Filtre à huile",
+      "slug": "filtre-a-huile"
+    },
+    {
+      "id": 22,
+      "parent_id": 2,
+      "name": "Filtre à air",
+      "slug": "filtre-a-air"
+    },
+    {
+      "id": 23,
+      "parent_id": 2,
+      "name": "Filtre à carburant",
+      "slug": "filtre-a-carburant"
+    },
+    {
+      "id": 24,
+      "parent_id": 2,
+      "name": "Filtre d'habitacle",
+      "slug": "filtre-habitacle"
+    },
+    {
+      "id": 3,
+      "parent_id": null,
+      "name": "Courroies",
+      "slug": "courroies",
+      "image": "/images/cat/belts.webp",
+      "is_top": true
+    },
+    {
+      "id": 31,
+      "parent_id": 3,
+      "name": "Kit de distribution",
+      "slug": "kit-de-distribution"
+    },
+    {
+      "id": 32,
+      "parent_id": 3,
+      "name": "Courroie d'accessoires",
+      "slug": "courroie-accessoires"
+    },
+    {
+      "id": 4,
+      "parent_id": null,
+      "name": "Liquides / Lubrifiants",
+      "slug": "liquides-lubrifiants",
+      "image": "/images/cat/oils.webp",
+      "is_top": true
+    },
+    {
+      "id": 41,
+      "parent_id": 4,
+      "name": "Huile moteur",
+      "slug": "huile-moteur"
+    },
+    {
+      "id": 42,
+      "parent_id": 4,
+      "name": "Liquide de refroidissement",
+      "slug": "liquide-refroidissement"
+    },
+    {
+      "id": 5,
+      "parent_id": null,
+      "name": "Embrayage",
+      "slug": "embrayage",
+      "image": "/images/cat/clutch.webp",
+      "is_top": true
+    },
+    {
+      "id": 51,
+      "parent_id": 5,
+      "name": "Kit d'embrayage",
+      "slug": "kit-embrayage"
+    },
+    {
+      "id": 6,
+      "parent_id": null,
+      "name": "Amortisseurs",
+      "slug": "amortisseurs",
+      "image": "/images/cat/shocks.webp",
+      "is_top": true
+    },
+    {
+      "id": 61,
+      "parent_id": 6,
+      "name": "Amortisseur avant",
+      "slug": "amortisseur-avant"
+    },
+    {
+      "id": 62,
+      "parent_id": 6,
+      "name": "Amortisseur arrière",
+      "slug": "amortisseur-arriere"
+    },
+    {
+      "id": 7,
+      "parent_id": null,
+      "name": "Éclairage",
+      "slug": "eclairage",
+      "image": "/images/cat/lights.webp",
+      "is_top": true
+    },
+    {
+      "id": 71,
+      "parent_id": 7,
+      "name": "Ampoules",
+      "slug": "ampoules"
+    },
+    {
+      "id": 72,
+      "parent_id": 7,
+      "name": "Phare avant",
+      "slug": "phare-avant"
+    },
+    {
+      "id": 8,
+      "parent_id": null,
+      "name": "Batterie",
+      "slug": "batterie",
+      "image": "/images/cat/battery.webp",
+      "is_top": true
+    },
+    {
+      "id": 81,
+      "parent_id": 8,
+      "name": "Batterie 12V",
+      "slug": "batterie-12v"
+    }
+  ],
+  "part_brands": [
+    {
+      "id": 1,
+      "name": "Bosch",
+      "slug": "bosch",
+      "logo": "/images/parts/bosch.svg"
+    },
+    {
+      "id": 2,
+      "name": "Valeo",
+      "slug": "valeo",
+      "logo": "/images/parts/valeo.svg"
+    },
+    {
+      "id": 3,
+      "name": "LUK",
+      "slug": "luk",
+      "logo": "/images/parts/luk.svg"
+    },
+    {
+      "id": 4,
+      "name": "ATE",
+      "slug": "ate",
+      "logo": "/images/parts/ate.svg"
+    },
+    {
+      "id": 5,
+      "name": "Bilstein",
+      "slug": "bilstein",
+      "logo": "/images/parts/bilstein.svg"
+    },
+    {
+      "id": 6,
+      "name": "WIX",
+      "slug": "wix",
+      "logo": "/images/parts/wix.svg"
+    },
+    {
+      "id": 7,
+      "name": "TRW",
+      "slug": "trw",
+      "logo": "/images/parts/trw.svg"
+    },
+    {
+      "id": 8,
+      "name": "Ferodo",
+      "slug": "ferodo",
+      "logo": "/images/parts/ferodo.svg"
+    },
+    {
+      "id": 9,
+      "name": "Mann-Filter",
+      "slug": "mann-filter",
+      "logo": "/images/parts/mann-filter.svg"
+    },
+    {
+      "id": 10,
+      "name": "Hella",
+      "slug": "hella",
+      "logo": "/images/parts/hella.svg"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "slug": "valeo-kit-de-plaquettes-de-frein-val1000",
+      "name": "Kit de plaquettes de frein",
+      "part_brand_id": 2,
+      "ref": "VAL1000",
+      "oem_refs": [
+        "8016930134"
+      ],
+      "category_id": 11,
+      "price": 471,
+      "old_price": 547.5,
+      "vat_included": true,
+      "stock": 21,
+      "images": [
+        "/images/products/valeo-kit-de-plaquettes-de-frein-val1000.webp"
+      ],
+      "specs": {
+        "Épaisseur": "17 mm",
+        "Système de freinage": "Lucas"
+      },
+      "fits_version_ids": [
+        139,
+        171,
+        135,
+        162
+      ],
+      "rating_avg": 4,
+      "rating_count": 30,
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 2,
+      "slug": "hella-kit-de-plaquettes-de-frein-hel1001",
+      "name": "Kit de plaquettes de frein",
+      "part_brand_id": 10,
+      "ref": "HEL1001",
+      "oem_refs": [
+        "8036575001"
+      ],
+      "category_id": 11,
+      "price": 563.5,
+      "old_price": 761.5,
+      "vat_included": true,
+      "stock": 11,
+      "images": [
+        "/images/products/hella-kit-de-plaquettes-de-frein-hel1001.webp"
+      ],
+      "specs": {
+        "Épaisseur": "19 mm",
+        "Système de freinage": "Lucas"
+      },
+      "fits_version_ids": [
+        143,
+        125,
+        132,
+        164,
+        149,
+        168
+      ],
+      "rating_avg": 3,
+      "rating_count": 6,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 3,
+      "slug": "hella-disque-de-frein-hel1002",
+      "name": "Disque de frein",
+      "part_brand_id": 10,
+      "ref": "HEL1002",
+      "oem_refs": [
+        "8019592510"
+      ],
+      "category_id": 12,
+      "price": 642,
+      "old_price": null,
+      "vat_included": true,
+      "stock": 20,
+      "images": [
+        "/images/products/hella-disque-de-frein-hel1002.webp"
+      ],
+      "specs": {
+        "Diamètre": "256 mm",
+        "Nombre de trous": "5"
+      },
+      "fits_version_ids": [
+        110,
+        119,
+        103,
+        121,
+        132
+      ],
+      "rating_avg": 4.5,
+      "rating_count": 23,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 4,
+      "slug": "bilstein-disque-de-frein-bil1003",
+      "name": "Disque de frein",
+      "part_brand_id": 5,
+      "ref": "BIL1003",
+      "oem_refs": [
+        "8013482535"
+      ],
+      "category_id": 12,
+      "price": 440.5,
+      "old_price": null,
+      "vat_included": true,
+      "stock": 16,
+      "images": [
+        "/images/products/bilstein-disque-de-frein-bil1003.webp"
+      ],
+      "specs": {
+        "Diamètre": "256 mm",
+        "Nombre de trous": "4"
+      },
+      "fits_version_ids": [
+        122,
+        110,
+        136,
+        119
+      ],
+      "rating_avg": 3,
+      "rating_count": 8,
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 5,
+      "slug": "bosch-disque-de-frein-bos1004",
+      "name": "Disque de frein",
+      "part_brand_id": 1,
+      "ref": "BOS1004",
+      "oem_refs": [
+        "8075010868"
+      ],
+      "category_id": 12,
+      "price": 638,
+      "old_price": null,
+      "vat_included": true,
+      "stock": 17,
+      "images": [
+        "/images/products/bosch-disque-de-frein-bos1004.webp"
+      ],
+      "specs": {
+        "Diamètre": "280 mm",
+        "Nombre de trous": "5"
+      },
+      "fits_version_ids": [
+        107,
+        159,
+        104,
+        127,
+        116
+      ],
+      "rating_avg": 4.5,
+      "rating_count": 34,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 6,
+      "slug": "wix-filtre-a-huile-wix1005",
+      "name": "Filtre à huile",
+      "part_brand_id": 6,
+      "ref": "WIX1005",
+      "oem_refs": [
+        "8039676378"
+      ],
+      "category_id": 21,
+      "price": 58.5,
+      "old_price": null,
+      "vat_included": true,
+      "stock": 17,
+      "images": [
+        "/images/products/wix-filtre-a-huile-wix1005.webp"
+      ],
+      "specs": {
+        "Hauteur": "55 mm",
+        "Diamètre": "76 mm"
+      },
+      "fits_version_ids": [
+        104,
+        119,
+        149
+      ],
+      "rating_avg": 4,
+      "rating_count": 14,
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 7,
+      "slug": "wix-filtre-a-huile-wix1006",
+      "name": "Filtre à huile",
+      "part_brand_id": 6,
+      "ref": "WIX1006",
+      "oem_refs": [
+        "8075025057"
+      ],
+      "category_id": 21,
+      "price": 60.5,
+      "old_price": 84,
+      "vat_included": true,
+      "stock": 23,
+      "images": [
+        "/images/products/wix-filtre-a-huile-wix1006.webp"
+      ],
+      "specs": {
+        "Hauteur": "98 mm",
+        "Diamètre": "93 mm"
+      },
+      "fits_version_ids": [
+        137,
+        162,
+        168,
+        150
+      ],
+      "rating_avg": 4,
+      "rating_count": 30,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 8,
+      "slug": "wix-filtre-a-huile-wix1007",
+      "name": "Filtre à huile",
+      "part_brand_id": 6,
+      "ref": "WIX1007",
+      "oem_refs": [
+        "8041324507"
+      ],
+      "category_id": 21,
+      "price": 117.5,
+      "old_price": 156.5,
+      "vat_included": true,
+      "stock": 0,
+      "images": [
+        "/images/products/wix-filtre-a-huile-wix1007.webp"
+      ],
+      "specs": {
+        "Hauteur": "98 mm",
+        "Diamètre": "68 mm"
+      },
+      "fits_version_ids": [
+        146,
+        148,
+        163,
+        128
+      ],
+      "rating_avg": 4,
+      "rating_count": 24,
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 9,
+      "slug": "mann-filter-filtre-a-air-man1008",
+      "name": "Filtre à air",
+      "part_brand_id": 9,
+      "ref": "MAN1008",
+      "oem_refs": [
+        "8084673168"
+      ],
+      "category_id": 22,
+      "price": 146,
+      "old_price": null,
+      "vat_included": true,
+      "stock": 21,
+      "images": [
+        "/images/products/mann-filter-filtre-a-air-man1008.webp"
+      ],
+      "specs": {
+        "Longueur": "310 mm",
+        "Largeur": "185 mm"
+      },
+      "fits_version_ids": [
+        170,
+        135,
+        120,
+        146
+      ],
+      "rating_avg": 5,
+      "rating_count": 24,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 10,
+      "slug": "bosch-filtre-a-air-bos1009",
+      "name": "Filtre à air",
+      "part_brand_id": 1,
+      "ref": "BOS1009",
+      "oem_refs": [
+        "8082817695"
+      ],
+      "category_id": 22,
+      "price": 125,
+      "old_price": 163,
+      "vat_included": true,
+      "stock": 5,
+      "images": [
+        "/images/products/bosch-filtre-a-air-bos1009.webp"
+      ],
+      "specs": {
+        "Longueur": "245 mm",
+        "Largeur": "185 mm"
+      },
+      "fits_version_ids": [
+        132,
+        144,
+        152,
+        137,
+        103
+      ],
+      "rating_avg": 4.5,
+      "rating_count": 30,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 11,
+      "slug": "bosch-filtre-a-air-bos1010",
+      "name": "Filtre à air",
+      "part_brand_id": 1,
+      "ref": "BOS1010",
+      "oem_refs": [
+        "8051904915"
+      ],
+      "category_id": 22,
+      "price": 99.5,
+      "old_price": 117.5,
+      "vat_included": true,
+      "stock": 9,
+      "images": [
+        "/images/products/bosch-filtre-a-air-bos1010.webp"
+      ],
+      "specs": {
+        "Longueur": "245 mm",
+        "Largeur": "215 mm"
+      },
+      "fits_version_ids": [
+        145,
+        166,
+        164,
+        125,
+        107,
+        117
+      ],
+      "rating_avg": 4,
+      "rating_count": 26,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 12,
+      "slug": "trw-filtre-a-carburant-trw1011",
+      "name": "Filtre à carburant",
+      "part_brand_id": 7,
+      "ref": "TRW1011",
+      "oem_refs": [
+        "8058119933"
+      ],
+      "category_id": 23,
+      "price": 209.5,
+      "old_price": null,
+      "vat_included": true,
+      "stock": 27,
+      "images": [
+        "/images/products/trw-filtre-a-carburant-trw1011.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        102,
+        124,
+        117
+      ],
+      "rating_avg": 4.5,
+      "rating_count": 16,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 13,
+      "slug": "bosch-filtre-a-carburant-bos1012",
+      "name": "Filtre à carburant",
+      "part_brand_id": 1,
+      "ref": "BOS1012",
+      "oem_refs": [
+        "8087037057"
+      ],
+      "category_id": 23,
+      "price": 185.5,
+      "old_price": 225,
+      "vat_included": true,
+      "stock": 13,
+      "images": [
+        "/images/products/bosch-filtre-a-carburant-bos1012.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        157,
+        136,
+        110,
+        106
+      ],
+      "rating_avg": 4.5,
+      "rating_count": 22,
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 14,
+      "slug": "valeo-filtre-a-carburant-val1013",
+      "name": "Filtre à carburant",
+      "part_brand_id": 2,
+      "ref": "VAL1013",
+      "oem_refs": [
+        "8020533140"
+      ],
+      "category_id": 23,
+      "price": 109,
+      "old_price": 142,
+      "vat_included": true,
+      "stock": 16,
+      "images": [
+        "/images/products/valeo-filtre-a-carburant-val1013.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        156,
+        117,
+        109,
+        148
+      ],
+      "rating_avg": 5,
+      "rating_count": 23,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 15,
+      "slug": "hella-filtre-d-habitacle-hel1014",
+      "name": "Filtre d'habitacle",
+      "part_brand_id": 10,
+      "ref": "HEL1014",
+      "oem_refs": [
+        "8045581127"
+      ],
+      "category_id": 24,
+      "price": 118,
+      "old_price": null,
+      "vat_included": true,
+      "stock": 24,
+      "images": [
+        "/images/products/hella-filtre-d-habitacle-hel1014.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        123,
+        151,
+        155
+      ],
+      "rating_avg": 3.5,
+      "rating_count": 28,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 16,
+      "slug": "valeo-filtre-d-habitacle-val1015",
+      "name": "Filtre d'habitacle",
+      "part_brand_id": 2,
+      "ref": "VAL1015",
+      "oem_refs": [
+        "8048453475"
+      ],
+      "category_id": 24,
+      "price": 145,
+      "old_price": null,
+      "vat_included": true,
+      "stock": 18,
+      "images": [
+        "/images/products/valeo-filtre-d-habitacle-val1015.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        172,
+        115,
+        134
+      ],
+      "rating_avg": 4.5,
+      "rating_count": 9,
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 17,
+      "slug": "ate-kit-de-distribution-ate1016",
+      "name": "Kit de distribution",
+      "part_brand_id": 4,
+      "ref": "ATE1016",
+      "oem_refs": [
+        "8025154134"
+      ],
+      "category_id": 31,
+      "price": 644.5,
+      "old_price": null,
+      "vat_included": true,
+      "stock": 13,
+      "images": [
+        "/images/products/ate-kit-de-distribution-ate1016.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        132,
+        135,
+        118,
+        136,
+        102,
+        162
+      ],
+      "rating_avg": 4,
+      "rating_count": 4,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 18,
+      "slug": "bosch-kit-de-distribution-bos1017",
+      "name": "Kit de distribution",
+      "part_brand_id": 1,
+      "ref": "BOS1017",
+      "oem_refs": [
+        "8070828329"
+      ],
+      "category_id": 31,
+      "price": 1306,
+      "old_price": 1694.5,
+      "vat_included": true,
+      "stock": 3,
+      "images": [
+        "/images/products/bosch-kit-de-distribution-bos1017.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        103,
+        142,
+        140,
+        135,
+        137,
+        134,
+        132
+      ],
+      "rating_avg": 3,
+      "rating_count": 30,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 19,
+      "slug": "ate-kit-de-distribution-ate1018",
+      "name": "Kit de distribution",
+      "part_brand_id": 4,
+      "ref": "ATE1018",
+      "oem_refs": [
+        "8012133178"
+      ],
+      "category_id": 31,
+      "price": 1139.5,
+      "old_price": 1349,
+      "vat_included": true,
+      "stock": 21,
+      "images": [
+        "/images/products/ate-kit-de-distribution-ate1018.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        165,
+        133,
+        103,
+        141,
+        136,
+        132
+      ],
+      "rating_avg": 4.5,
+      "rating_count": 26,
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 20,
+      "slug": "bilstein-courroie-d-accessoires-bil1019",
+      "name": "Courroie d'accessoires",
+      "part_brand_id": 5,
+      "ref": "BIL1019",
+      "oem_refs": [
+        "8097946946"
+      ],
+      "category_id": 32,
+      "price": 122,
+      "old_price": 136.5,
+      "vat_included": true,
+      "stock": 27,
+      "images": [
+        "/images/products/bilstein-courroie-d-accessoires-bil1019.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        135,
+        149,
+        140,
+        144,
+        162
+      ],
+      "rating_avg": 5,
+      "rating_count": 35,
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 21,
+      "slug": "mann-filter-courroie-d-accessoires-man1020",
+      "name": "Courroie d'accessoires",
+      "part_brand_id": 9,
+      "ref": "MAN1020",
+      "oem_refs": [
+        "8065572622"
+      ],
+      "category_id": 32,
+      "price": 156.5,
+      "old_price": null,
+      "vat_included": true,
+      "stock": 26,
+      "images": [
+        "/images/products/mann-filter-courroie-d-accessoires-man1020.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        102,
+        135,
+        163,
+        149,
+        156,
+        123,
+        161
+      ],
+      "rating_avg": 3.5,
+      "rating_count": 9,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 22,
+      "slug": "ferodo-courroie-d-accessoires-fer1021",
+      "name": "Courroie d'accessoires",
+      "part_brand_id": 8,
+      "ref": "FER1021",
+      "oem_refs": [
+        "8073947812"
+      ],
+      "category_id": 32,
+      "price": 131.5,
+      "old_price": null,
+      "vat_included": true,
+      "stock": 22,
+      "images": [
+        "/images/products/ferodo-courroie-d-accessoires-fer1021.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        145,
+        127,
+        146,
+        171
+      ],
+      "rating_avg": 3,
+      "rating_count": 30,
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 23,
+      "slug": "wix-huile-moteur-5w-40-5l-wix1022",
+      "name": "Huile moteur 5W-40 5L",
+      "part_brand_id": 6,
+      "ref": "WIX1022",
+      "oem_refs": [
+        "8007456601"
+      ],
+      "category_id": 41,
+      "price": 454,
+      "old_price": null,
+      "vat_included": true,
+      "stock": 27,
+      "images": [
+        "/images/products/wix-huile-moteur-5w-40-5l-wix1022.webp"
+      ],
+      "specs": {
+        "Viscosité": "5W-40",
+        "Contenance": "4 L"
+      },
+      "fits_version_ids": [
+        161,
+        146,
+        123,
+        133
+      ],
+      "rating_avg": 4.5,
+      "rating_count": 34,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 24,
+      "slug": "wix-huile-moteur-5w-40-5l-wix1023",
+      "name": "Huile moteur 5W-40 5L",
+      "part_brand_id": 6,
+      "ref": "WIX1023",
+      "oem_refs": [
+        "8077157284"
+      ],
+      "category_id": 41,
+      "price": 437,
+      "old_price": null,
+      "vat_included": true,
+      "stock": 16,
+      "images": [
+        "/images/products/wix-huile-moteur-5w-40-5l-wix1023.webp"
+      ],
+      "specs": {
+        "Viscosité": "10W-40",
+        "Contenance": "4 L"
+      },
+      "fits_version_ids": [
+        112,
+        171,
+        113,
+        149,
+        151
+      ],
+      "rating_avg": 3,
+      "rating_count": 5,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 25,
+      "slug": "bosch-liquide-de-refroidissement-20-c-5l-bos1024",
+      "name": "Liquide de refroidissement -20°C 5L",
+      "part_brand_id": 1,
+      "ref": "BOS1024",
+      "oem_refs": [
+        "8034569328"
+      ],
+      "category_id": 42,
+      "price": 93,
+      "old_price": null,
+      "vat_included": true,
+      "stock": 23,
+      "images": [
+        "/images/products/bosch-liquide-de-refroidissement-20-c-5l-bos1024.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        154,
+        146,
+        100
+      ],
+      "rating_avg": 3.5,
+      "rating_count": 32,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 26,
+      "slug": "bosch-liquide-de-refroidissement-20-c-5l-bos1025",
+      "name": "Liquide de refroidissement -20°C 5L",
+      "part_brand_id": 1,
+      "ref": "BOS1025",
+      "oem_refs": [
+        "8073262144"
+      ],
+      "category_id": 42,
+      "price": 146.5,
+      "old_price": 198.5,
+      "vat_included": true,
+      "stock": 20,
+      "images": [
+        "/images/products/bosch-liquide-de-refroidissement-20-c-5l-bos1025.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        130,
+        142,
+        143,
+        114
+      ],
+      "rating_avg": 3.5,
+      "rating_count": 39,
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 27,
+      "slug": "bilstein-liquide-de-refroidissement-20-c-5l-bil1026",
+      "name": "Liquide de refroidissement -20°C 5L",
+      "part_brand_id": 5,
+      "ref": "BIL1026",
+      "oem_refs": [
+        "8023329950"
+      ],
+      "category_id": 42,
+      "price": 143.5,
+      "old_price": null,
+      "vat_included": true,
+      "stock": 0,
+      "images": [
+        "/images/products/bilstein-liquide-de-refroidissement-20-c-5l-bil1026.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        171,
+        165,
+        150,
+        125,
+        166,
+        137
+      ],
+      "rating_avg": 3.5,
+      "rating_count": 15,
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 28,
+      "slug": "hella-kit-d-embrayage-hel1027",
+      "name": "Kit d'embrayage",
+      "part_brand_id": 10,
+      "ref": "HEL1027",
+      "oem_refs": [
+        "8094428569"
+      ],
+      "category_id": 51,
+      "price": 932,
+      "old_price": 1194,
+      "vat_included": true,
+      "stock": 10,
+      "images": [
+        "/images/products/hella-kit-d-embrayage-hel1027.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        118,
+        170,
+        116,
+        169,
+        122,
+        137,
+        128
+      ],
+      "rating_avg": 4.5,
+      "rating_count": 15,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 29,
+      "slug": "ate-kit-d-embrayage-ate1028",
+      "name": "Kit d'embrayage",
+      "part_brand_id": 4,
+      "ref": "ATE1028",
+      "oem_refs": [
+        "8044375020"
+      ],
+      "category_id": 51,
+      "price": 1569,
+      "old_price": null,
+      "vat_included": true,
+      "stock": 0,
+      "images": [
+        "/images/products/ate-kit-d-embrayage-ate1028.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        165,
+        148,
+        139,
+        164,
+        142
+      ],
+      "rating_avg": 4.5,
+      "rating_count": 21,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 30,
+      "slug": "trw-kit-d-embrayage-trw1029",
+      "name": "Kit d'embrayage",
+      "part_brand_id": 7,
+      "ref": "TRW1029",
+      "oem_refs": [
+        "8012511041"
+      ],
+      "category_id": 51,
+      "price": 1838.5,
+      "old_price": null,
+      "vat_included": true,
+      "stock": 3,
+      "images": [
+        "/images/products/trw-kit-d-embrayage-trw1029.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        100,
+        151,
+        127
+      ],
+      "rating_avg": 4.5,
+      "rating_count": 14,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 31,
+      "slug": "trw-amortisseur-avant-trw1030",
+      "name": "Amortisseur avant",
+      "part_brand_id": 7,
+      "ref": "TRW1030",
+      "oem_refs": [
+        "8008430268"
+      ],
+      "category_id": 61,
+      "price": 432,
+      "old_price": 503,
+      "vat_included": true,
+      "stock": 23,
+      "images": [
+        "/images/products/trw-amortisseur-avant-trw1030.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        145,
+        124,
+        125,
+        144
+      ],
+      "rating_avg": 3.5,
+      "rating_count": 16,
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 32,
+      "slug": "mann-filter-amortisseur-avant-man1031",
+      "name": "Amortisseur avant",
+      "part_brand_id": 9,
+      "ref": "MAN1031",
+      "oem_refs": [
+        "8040526444"
+      ],
+      "category_id": 61,
+      "price": 921.5,
+      "old_price": null,
+      "vat_included": true,
+      "stock": 0,
+      "images": [
+        "/images/products/mann-filter-amortisseur-avant-man1031.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        148,
+        144,
+        154
+      ],
+      "rating_avg": 4,
+      "rating_count": 9,
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 33,
+      "slug": "valeo-amortisseur-arriere-val1032",
+      "name": "Amortisseur arrière",
+      "part_brand_id": 2,
+      "ref": "VAL1032",
+      "oem_refs": [
+        "8088428247"
+      ],
+      "category_id": 62,
+      "price": 319,
+      "old_price": 360,
+      "vat_included": true,
+      "stock": 25,
+      "images": [
+        "/images/products/valeo-amortisseur-arriere-val1032.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        138,
+        143,
+        171,
+        149
+      ],
+      "rating_avg": 3.5,
+      "rating_count": 12,
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 34,
+      "slug": "ate-amortisseur-arriere-ate1033",
+      "name": "Amortisseur arrière",
+      "part_brand_id": 4,
+      "ref": "ATE1033",
+      "oem_refs": [
+        "8023832538"
+      ],
+      "category_id": 62,
+      "price": 687,
+      "old_price": null,
+      "vat_included": true,
+      "stock": 0,
+      "images": [
+        "/images/products/ate-amortisseur-arriere-ate1033.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        123,
+        127,
+        124,
+        147,
+        163
+      ],
+      "rating_avg": 4.5,
+      "rating_count": 22,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 35,
+      "slug": "ferodo-amortisseur-arriere-fer1034",
+      "name": "Amortisseur arrière",
+      "part_brand_id": 8,
+      "ref": "FER1034",
+      "oem_refs": [
+        "8052699954"
+      ],
+      "category_id": 62,
+      "price": 614.5,
+      "old_price": null,
+      "vat_included": true,
+      "stock": 22,
+      "images": [
+        "/images/products/ferodo-amortisseur-arriere-fer1034.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        116,
+        131,
+        103,
+        111,
+        108,
+        124
+      ],
+      "rating_avg": 4,
+      "rating_count": 18,
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 36,
+      "slug": "bilstein-ampoule-h7-12v-bil1035",
+      "name": "Ampoule H7 12V",
+      "part_brand_id": 5,
+      "ref": "BIL1035",
+      "oem_refs": [
+        "8004368158"
+      ],
+      "category_id": 71,
+      "price": 54,
+      "old_price": 64,
+      "vat_included": true,
+      "stock": 26,
+      "images": [
+        "/images/products/bilstein-ampoule-h7-12v-bil1035.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        119,
+        108,
+        161,
+        127
+      ],
+      "rating_avg": 4.5,
+      "rating_count": 26,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 37,
+      "slug": "trw-ampoule-h7-12v-trw1036",
+      "name": "Ampoule H7 12V",
+      "part_brand_id": 7,
+      "ref": "TRW1036",
+      "oem_refs": [
+        "8048191778"
+      ],
+      "category_id": 71,
+      "price": 83,
+      "old_price": null,
+      "vat_included": true,
+      "stock": 12,
+      "images": [
+        "/images/products/trw-ampoule-h7-12v-trw1036.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        116,
+        170,
+        132,
+        130,
+        101,
+        128,
+        103
+      ],
+      "rating_avg": 4,
+      "rating_count": 3,
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 38,
+      "slug": "ferodo-ampoule-h7-12v-fer1037",
+      "name": "Ampoule H7 12V",
+      "part_brand_id": 8,
+      "ref": "FER1037",
+      "oem_refs": [
+        "8088736150"
+      ],
+      "category_id": 71,
+      "price": 47.5,
+      "old_price": null,
+      "vat_included": true,
+      "stock": 24,
+      "images": [
+        "/images/products/ferodo-ampoule-h7-12v-fer1037.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        150,
+        157,
+        171
+      ],
+      "rating_avg": 3.5,
+      "rating_count": 31,
+      "is_featured": false,
+      "is_active": true
+    },
+    {
+      "id": 39,
+      "slug": "luk-phare-avant-gauche-luk1038",
+      "name": "Phare avant gauche",
+      "part_brand_id": 3,
+      "ref": "LUK1038",
+      "oem_refs": [
+        "8068804125"
+      ],
+      "category_id": 72,
+      "price": 551.5,
+      "old_price": 757,
+      "vat_included": true,
+      "stock": 18,
+      "images": [
+        "/images/products/luk-phare-avant-gauche-luk1038.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        116,
+        109,
+        100,
+        169,
+        149,
+        146,
+        106
+      ],
+      "rating_avg": 4.5,
+      "rating_count": 3,
+      "is_featured": true,
+      "is_active": true
+    },
+    {
+      "id": 40,
+      "slug": "luk-phare-avant-gauche-luk1039",
+      "name": "Phare avant gauche",
+      "part_brand_id": 3,
+      "ref": "LUK1039",
+      "oem_refs": [
+        "8020555454"
+      ],
+      "category_id": 72,
+      "price": 1102,
+      "old_price": null,
+      "vat_included": true,
+      "stock": 16,
+      "images": [
+        "/images/products/luk-phare-avant-gauche-luk1039.webp"
+      ],
+      "specs": {},
+      "fits_version_ids": [
+        120,
+        165,
+        172
+      ],
+      "rating_avg": 3.5,
+      "rating_count": 35,
+      "is_featured": false,
+      "is_active": true
+    }
+  ]
+}

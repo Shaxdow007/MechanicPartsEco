@@ -20,7 +20,7 @@ describe('app smoke test', () => {
       </AppProviders>
     );
     await vi.waitFor(() => {
-      expect(screen.getAllByText(site.SHOP_NAME).length).toBeGreaterThan(0);
+      expect(screen.getAllByRole('link', { name: new RegExp(site.SHOP_NAME, 'i') }).length).toBeGreaterThan(0);
     }, { timeout: 5000 });
   });
 
@@ -32,7 +32,7 @@ describe('app smoke test', () => {
       </AppProviders>
     );
     await vi.waitFor(() => {
-      expect(screen.getAllByText(site.SHOP_NAME).length).toBeGreaterThan(0);
+      expect(screen.getAllByRole('link', { name: new RegExp(site.SHOP_NAME, 'i') }).length).toBeGreaterThan(0);
     }, { timeout: 5000 });
   });
 });

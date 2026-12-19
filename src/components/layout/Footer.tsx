@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { MessageCircle, Phone, MapPin, Clock, Wrench } from 'lucide-react';
+import { MessageCircle, Phone, MapPin, Clock } from 'lucide-react';
 import { site } from '@/config/site';
+import { SiteLogo } from '@/components/ui/SiteLogo';
 
 export function Footer() {
   const { t } = useTranslation();
@@ -9,12 +10,9 @@ export function Footer() {
     <footer className="mt-12 border-t border-navy-800 bg-navy-950 text-navy-200">
       <div className="page-shell grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:py-16">
         <div>
-          <div className="mb-3 flex items-center gap-2">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-on-primary">
-              <Wrench className="h-5 w-5" />
-            </span>
-            <span className="font-display text-lg font-bold text-white">{site.SHOP_NAME}</span>
-          </div>
+          <Link to="/" aria-label={site.SHOP_NAME} className="mb-4 inline-flex min-h-11 items-center rounded-lg">
+            <SiteLogo className="w-48" />
+          </Link>
           <p className="text-sm leading-relaxed text-navy-200">{t('footer.about')}</p>
         </div>
 

@@ -4,7 +4,7 @@ import { computeCartTotals, type CartLine } from './cart-totals';
 import type { OrderCustomer } from '@/types';
 
 // site config values used by the builder
-// WHATSAPP_NUMBER=212600000000, DELIVERY_FEE=35, FREE_DELIVERY_THRESHOLD=600
+// WHATSAPP_NUMBER=212668694176, DELIVERY_FEE=35, FREE_DELIVERY_THRESHOLD=600
 
 const customer: OrderCustomer = {
   fullName: 'Youssef Alami',
@@ -114,7 +114,7 @@ describe('buildOrderMessage', () => {
 describe('whatsappUrl', () => {
   it('encodes the message', () => {
     const url = whatsappUrl('hello world');
-    expect(url).toMatch(/^https:\/\/wa\.me\/212600000000\?text=hello%20world$/);
+    expect(url).toMatch(/^https:\/\/wa\.me\/212668694176\?text=hello%20world$/);
   });
 });
 

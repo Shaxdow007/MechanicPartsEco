@@ -1,15 +1,27 @@
-import { useEffect } from 'react';
+import { useEffect, useId, useRef, type RefObject } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { X, Car, Package, MessageCircle, Phone, Clock, Home } from 'lucide-react';
+import { X, Package, MessageCircle, Phone, Clock, Home } from 'lucide-react';
 import { site } from '@/config/site';
 import { useCategories } from '@/hooks/useCatalog';
-import { cn } from '@/lib/cn';
+import { SiteLogo } from '@/components/ui/SiteLogo';
 
-export function CategoryDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function CategoryDrawer({
+  open,
+  onClose,
+  returnFocusRef,
+}: {
+  open: boolean;
+  onClose: () => void;
+  returnFocusRef: RefObject<HTMLButtonElement | null>;
+}) {
   const { t } = useTranslation();
   const { data: categories } = useCategories();
   const location = useLocation();
+  const titleId = useId();
+  const drawerRef = useRef<HTMLElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     onClose();
@@ -17,20 +29,47 @@ export function CategoryDrawer({ open, onClose }: { open: boolean; onClose: () =
   }, [location.pathname]);
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [open]);
-
-  useEffect(() => {
     if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    const previousPaddingRight = document.body.style.paddingRight;
+    const returnFocusElement = returnFocusRef.current;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) document.body.style.paddingRight = `${scrollbarWidth}px`;
+    closeButtonRef.current?.focus();
+
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+
+      const focusable = Array.from(
+        drawerRef.current?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        ) ?? []
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [open, onClose]);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      document.body.style.paddingRight = previousPaddingRight;
+      returnFocusElement?.focus();
+    };
+  }, [open, onClose, returnFocusRef]);
 
   if (!open) return null;
 
@@ -44,38 +83,45 @@ export function CategoryDrawer({ open, onClose }: { open: boolean; onClose: () =
     }
   }
 
-  return (
+  return createPortal(
     <>
       <div
-        className={cn(
-          'fixed inset-0 z-[60] bg-navy-950/60 backdrop-blur-sm transition-opacity duration-200',
-          'opacity-100'
-        )}
+        className="fixed inset-0 z-[100] bg-navy-950/65 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden
       />
       <aside
-        className={cn(
-          'fixed inset-y-0 left-0 z-[70] flex w-[min(90vw,24rem)] flex-col border-e border-line bg-card shadow-lift transition-transform duration-200 rtl:right-0 rtl:left-auto',
-          'translate-x-0'
-        )}
-        aria-label={t('common.category')}
-        aria-hidden={!open}
+        ref={drawerRef}
+        id="category-drawer"
+        className="safe-bottom fixed inset-y-0 left-0 z-[110] flex h-dvh w-[min(90vw,24rem)] flex-col overflow-hidden border-e border-line bg-card shadow-lift rtl:right-0 rtl:left-auto"
+        aria-labelledby={titleId}
         role="dialog"
         aria-modal="true"
       >
-        <div className="flex items-center justify-between border-b border-line p-4">
-          <span className="font-display text-lg font-bold text-ink">{site.SHOP_NAME}</span>
+        <div className="flex min-h-16 shrink-0 items-center justify-between gap-4 border-b border-line px-4 py-2">
+          <span id={titleId} className="sr-only">{site.SHOP_NAME} — {t('common.category')}</span>
+          <Link to="/" onClick={onClose} aria-label={site.SHOP_NAME} className="inline-flex min-h-11 items-center rounded-lg">
+            <SiteLogo className="w-44 max-w-full" />
+          </Link>
           <button
+            ref={closeButtonRef}
             onClick={onClose}
             aria-label={t('common.close')}
-            className="icon-button"
+            className="icon-button shrink-0"
           >
-            <X className="h-5 w-5" />
+            <X className="h-5 w-5" aria-hidden />
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto p-4">
+        <nav className="min-h-0 flex-1 overscroll-contain overflow-y-auto p-4" aria-label={t('common.category')}>
+          <Link
+            to="/"
+            onClick={onClose}
+            className="mb-3 flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-base font-semibold text-ink transition-colors hover:bg-surface-muted"
+          >
+            <Home className="h-5 w-5 text-primary" aria-hidden />
+            {t('common.home')}
+          </Link>
           <p className="mb-3 px-2 text-sm font-semibold text-muted">
             {t('home.topCategories')}
           </p>
@@ -110,7 +156,7 @@ export function CategoryDrawer({ open, onClose }: { open: boolean; onClose: () =
           </ul>
         </nav>
 
-        <div className="border-t border-line p-4 text-sm">
+        <div className="shrink-0 border-t border-line bg-surface-muted/45 p-4 text-sm">
           <a
             href={`https://wa.me/${site.WHATSAPP_NUMBER}`}
             target="_blank"
@@ -122,32 +168,20 @@ export function CategoryDrawer({ open, onClose }: { open: boolean; onClose: () =
           <a href={`tel:${site.PHONE.replace(/\s/g, '')}`} className="mb-1 flex min-h-11 items-center gap-2 rounded-lg px-2 text-ink hover:bg-surface-muted">
             <Phone className="h-4 w-4" /> {site.PHONE}
           </a>
-          <p className="flex items-start gap-2 text-muted">
-            <Clock className="mt-0.5 h-4 w-4 shrink-0" />
-            {site.HOURS.map((h) => (
-              <span key={h.days} className="block">
-                {h.days} : {h.hours}
-              </span>
-            ))}
-          </p>
+          <div className="flex items-start gap-2 px-2 pt-2 text-muted">
+            <Clock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+            <div className="min-w-0 flex-1 space-y-1">
+              {site.HOURS.map((h) => (
+                <p key={h.days} className="flex justify-between gap-3">
+                  <span>{h.days}</span>
+                  <span className="shrink-0 tnum">{h.hours}</span>
+                </p>
+              ))}
+            </div>
+          </div>
         </div>
       </aside>
-    </>
-  );
-}
-
-export function DrawerLinkHome() {
-  return (
-    <Link to="/" className="flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink">
-      <Home className="h-4 w-4 text-primary" /> Accueil
-    </Link>
-  );
-}
-
-export function GarageLink() {
-  return (
-    <span className="flex items-center gap-2 text-muted">
-      <Car className="h-4 w-4" />
-    </span>
+    </>,
+    document.body
   );
 }

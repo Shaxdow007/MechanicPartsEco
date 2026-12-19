@@ -9,6 +9,9 @@
     "outOfStockButton": "Out of stock",
     "onlyXLeft": "Only {{count}} left in stock",
     "vatIncluded": "VAT 20% included",
+    "vatUnknown": "VAT to be confirmed",
+    "estimatedPrice": "Estimated price",
+    "stockToConfirm": "Availability to be confirmed",
     "back": "Back",
     "home": "Home",
     "loading": "Loading…",
@@ -35,7 +38,12 @@
     "close": "Close",
     "reviews": "reviews",
     "noResults": "No results",
-    "noResultsDesc": "Try another search or adjust your filters."
+    "noResultsDesc": "Try another search or adjust your filters.",
+    "slideshowControls": "Slideshow controls",
+    "showSlide": "Show image {{count}}",
+    "pauseSlideshow": "Pause slideshow",
+    "playSlideshow": "Play slideshow",
+    "whatsappContact": "Contact us on WhatsApp"
   },
   "home": {
     "heroTitle": "Start your search by choosing your car",

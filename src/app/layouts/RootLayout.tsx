@@ -5,6 +5,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { ToastViewport } from '@/components/ui/Toast';
 import { ErrorBoundary } from '@/components/layout/ErrorBoundary';
+import { FloatingWhatsApp } from '@/components/layout/FloatingWhatsApp';
 
 export function RootLayout() {
   const { t } = useTranslation();
@@ -23,6 +24,7 @@ export function RootLayout() {
         </ErrorBoundary>
       </main>
       <Footer />
+      <FloatingWhatsApp />
       <ToastViewport />
     </div>
   );

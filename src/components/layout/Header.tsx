@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'motion/react';
-import { ShoppingCart, Menu, Moon, Sun, Globe, Wrench } from 'lucide-react';
+import { ShoppingCart, Menu, Moon, Sun, Globe } from 'lucide-react';
 import { useCart } from '@/store';
 import { useTheme } from '@/hooks/useTheme';
 import { setLanguage, LANGUAGES } from '@/i18n';
@@ -10,6 +10,7 @@ import { site } from '@/config/site';
 import { SearchBar } from './SearchBar';
 import { CategoryDrawer } from './CategoryDrawer';
 import { cn } from '@/lib/cn';
+import { SiteLogo } from '@/components/ui/SiteLogo';
 
 function LanguageMenu() {
   const { i18n, t } = useTranslation();
@@ -58,6 +59,8 @@ export function Header() {
   const items = useCart((s) => s.items);
   const { dark, toggle } = useTheme();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeDrawer = useCallback(() => setDrawerOpen(false), []);
   const count = items.reduce((sum, i) => sum + i.qty, 0);
 
   return (
@@ -65,8 +68,11 @@ export function Header() {
       <div className="page-shell">
         <div className="flex min-h-16 items-center gap-2 md:min-h-15">
           <button
+            ref={menuButtonRef}
             onClick={() => setDrawerOpen(true)}
             aria-label="Menu"
+            aria-expanded={drawerOpen}
+            aria-controls="category-drawer"
             className="icon-button text-ink"
           >
             <Menu className="h-5.5 w-5.5" />
@@ -74,15 +80,10 @@ export function Header() {
 
           <Link
             to="/"
-            className="flex items-center gap-2"
+            className="flex min-h-11 items-center rounded-lg"
             aria-label={`${site.SHOP_NAME} - ${t('common.home')}`}
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-on-primary shadow-sm">
-              <Wrench className="h-5 w-5" />
-            </span>
-            <span className="hidden font-display text-lg font-bold tracking-tight text-ink sm:block">
-              {site.SHOP_NAME}
-            </span>
+            <SiteLogo priority className="w-24 sm:w-40" />
           </Link>
 
           <div className="mx-auto hidden max-w-xl flex-1 px-4 md:block">
@@ -125,7 +126,7 @@ export function Header() {
         </div>
       </div>
 
-      <CategoryDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
+      <CategoryDrawer open={drawerOpen} onClose={closeDrawer} returnFocusRef={menuButtonRef} />
     </header>
   );
 }

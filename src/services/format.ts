@@ -54,9 +54,11 @@ export function versionLabel(v: {
   year_from: number;
   year_to: number;
 }): string {
-  return `${v.name} (${v.kw} kW / ${v.hp} CH)`;
+  const power = v.kw > 0 || v.hp > 0 ? ` (${v.kw} kW / ${v.hp} CH)` : '';
+  return `${v.name}${power}`;
 }
 
 export function modelLabel(m: { name: string; year_from: number; year_to: number }): string {
-  return `${m.name} (${m.year_from} - ${m.year_to})`;
+  const years = m.year_from > 0 ? `${m.year_from} - ${m.year_to}` : `? - ${m.year_to}`;
+  return `${m.name} (${years})`;
 }

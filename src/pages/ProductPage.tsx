@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
-import { ArrowLeft, ChevronLeft, ChevronRight, Check, PackageX } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, Check, PackageX, CircleAlert } from 'lucide-react';
 import { useProduct, usePartBrands, useCategories, useProducts } from '@/hooks/useCatalog';
 import { api } from '@/services/api';
 import { useQuery } from '@tanstack/react-query';
@@ -149,11 +149,13 @@ export default function ProductPage() {
     sku: product.ref,
     brand: { '@type': 'Brand', name: brand?.name },
     image: product.images,
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: product.rating_avg,
-      reviewCount: product.rating_count,
-    },
+    ...(!product.rating_is_demo && {
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: product.rating_avg,
+        reviewCount: product.rating_count,
+      },
+    }),
     offers: {
       '@type': 'Offer',
       price: product.price,
@@ -205,10 +207,12 @@ export default function ProductPage() {
           </div>
 
           <h1 className="mt-4 font-display text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl">{product.name}</h1>
-          <div className="mt-2">
-            <RatingStars avg={product.rating_avg} count={product.rating_count} size={16} />
-            <span className="ms-2 text-sm text-muted">{t('common.reviews')}</span>
-          </div>
+          {!product.rating_is_demo && (
+            <div className="mt-2">
+              <RatingStars avg={product.rating_avg} count={product.rating_count} size={16} />
+              <span className="ms-2 text-sm text-muted">{t('common.reviews')}</span>
+            </div>
+          )}
 
           {product.oem_refs.length > 0 && (
             <p className="mt-2 text-sm text-muted tnum">
@@ -227,10 +231,16 @@ export default function ProductPage() {
               )}
             </div>
             <p className="mt-1 font-display text-3xl font-bold text-ink tnum">{formatPrice(product.price)}</p>
-            <p className="text-xs text-muted">{t('common.vatIncluded')}</p>
-            <p className={`mt-2 flex items-center gap-2 text-sm font-semibold ${inStock ? 'text-success' : 'text-danger'}`}>
-              {inStock ? <Check className="h-4 w-4" aria-hidden /> : <PackageX className="h-4 w-4" aria-hidden />}
-              {inStock
+            <p className="text-xs text-muted">
+              {product.price_is_estimate ? t('common.estimatedPrice') : null}
+              {product.price_is_estimate && <span aria-hidden> · </span>}
+              {product.vat_included ? t('common.vatIncluded') : t('common.vatUnknown')}
+            </p>
+            <p className={`mt-2 flex items-center gap-2 text-sm font-semibold ${product.stock_is_assumed ? 'text-warning' : inStock ? 'text-success' : 'text-danger'}`}>
+              {product.stock_is_assumed ? <CircleAlert className="h-4 w-4" aria-hidden /> : inStock ? <Check className="h-4 w-4" aria-hidden /> : <PackageX className="h-4 w-4" aria-hidden />}
+              {product.stock_is_assumed
+                ? t('common.stockToConfirm')
+                : inStock
                 ? product.stock <= 3
                   ? t('common.onlyXLeft', { count: product.stock })
                   : t('common.inStock')

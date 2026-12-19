@@ -16,6 +16,7 @@ import {
   Truck,
 } from 'lucide-react';
 import { VehiclePicker } from '@/components/vehicle/VehiclePicker';
+import { HeroBackgroundSlider } from '@/components/home/HeroBackgroundSlider';
 import { BrandTile } from '@/components/ui/BrandLogo';
 import { useVehicleBrands, useCategories, usePartBrands, useProducts } from '@/hooks/useCatalog';
 import { useGarage } from '@/store';
@@ -76,32 +77,33 @@ export default function HomePage() {
         <meta name="description" content={t('home.heroSubtitle')} />
       </Helmet>
 
-      <section className="relative overflow-hidden border-b border-line bg-card">
-        <div className="page-shell grid gap-10 py-12 md:py-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(28rem,1.1fr)] lg:items-center lg:py-20">
-          <div className="max-w-2xl">
-            <span className="mb-5 inline-flex items-center gap-2 rounded-full bg-primary-soft px-3 py-1.5 text-sm font-semibold text-primary">
+      <section className="relative overflow-hidden border-b border-line bg-navy-950">
+        <HeroBackgroundSlider />
+        <div className="page-shell relative z-10 grid gap-10 pb-20 pt-12 md:pb-20 md:pt-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(28rem,1.1fr)] lg:items-center lg:py-20">
+          <div className="max-w-2xl text-white">
+            <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-sm font-semibold text-white backdrop-blur-sm">
               <Car className="h-4 w-4" aria-hidden />
               {t('common.myGarage')}
             </span>
-            <h1 className="font-display text-[clamp(2rem,6vw,4.5rem)] font-extrabold leading-[1.02] text-ink">
+            <h1 className="font-display text-[clamp(2rem,6vw,4.5rem)] font-extrabold leading-[1.02] text-white drop-shadow-sm">
               {t('home.heroTitle')}
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
               {t('home.heroSubtitle')}
             </p>
-            <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-ink">
+            <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-white">
               <span className="flex items-center gap-2">
-                <CircleCheck className="h-5 w-5 text-success" aria-hidden />
+                <CircleCheck className="h-5 w-5 text-white" aria-hidden />
                 {t('common.inStock')}
               </span>
               <span className="flex items-center gap-2">
-                <Truck className="h-5 w-5 text-primary" aria-hidden />
+                <Truck className="h-5 w-5 text-white" aria-hidden />
                 {t('common.delivery')}
               </span>
             </div>
           </div>
 
-          <div className="rounded-3xl border border-line bg-surface p-5 shadow-lift sm:p-7">
+          <div className="rounded-3xl border border-white/20 bg-surface/95 p-5 shadow-lift backdrop-blur-sm sm:p-7">
             <VehiclePicker />
             {garageVehicle && (
               <p className="mt-4 flex items-center justify-center gap-2 text-sm font-medium text-success">

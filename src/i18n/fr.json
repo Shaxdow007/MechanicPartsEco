@@ -9,6 +9,9 @@
     "outOfStockButton": "Épuisé",
     "onlyXLeft": "Plus que {{count}} en stock",
     "vatIncluded": "TVA 20% incluse",
+    "vatUnknown": "TVA à confirmer",
+    "estimatedPrice": "Prix indicatif",
+    "stockToConfirm": "Disponibilité à confirmer",
     "back": "Retour",
     "home": "Accueil",
     "loading": "Chargement…",
@@ -35,7 +38,12 @@
     "close": "Fermer",
     "reviews": "avis",
     "noResults": "Aucun résultat",
-    "noResultsDesc": "Essayez une autre recherche ou modifiez les filtres."
+    "noResultsDesc": "Essayez une autre recherche ou modifiez les filtres.",
+    "slideshowControls": "Commandes du diaporama",
+    "showSlide": "Afficher l’image {{count}}",
+    "pauseSlideshow": "Mettre le diaporama en pause",
+    "playSlideshow": "Reprendre le diaporama",
+    "whatsappContact": "Nous contacter sur WhatsApp"
   },
   "home": {
     "heroTitle": "Commencez votre recherche en choisissant votre voiture",
